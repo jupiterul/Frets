@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jupiterul.github.io/Frets/sitemap.xml
