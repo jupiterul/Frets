@@ -69,6 +69,7 @@ function clickednoteonfretboard(event){
      }
 
     if (checkanswer(clickednote)){
+        notecount[clickednote]++;
         selectednote.innerHTML = fretboardmatrix[clickedstring][clickedfret] + " String " + string[clickedstring] + "<br>Fret " + clickedfret;
         showmessage("RIGHT")
         setTimeout(function(){answer.innerHTML="";}, dissapeardelay);
@@ -130,19 +131,41 @@ startbutton.addEventListener("click",function(event){
 let randomnotedisplay = document.getElementById("randomnotedisplay")
 let startbutton = document.getElementById("startbutton")
 let randomnote;
+let notecount={}
 
 startbutton.addEventListener("click",function(event){
     startbutton.disabled=true;
     gamestarted=true;
     resetfretboard();
     usednotepositions = [];
+    score=0;
+    highscoredisplay.innerHTML='Your best score was: <span style="color: white">' + highscore + '</span>';
+    scoredisplay.innerHTML="Current score: " + score + "<br><span style='color:white'>Keep going!</span>";
+    for(let i=0;i<note.length;i++)
+        notecount[note[i]]=0;
     randomnote = Math.floor(Math.random()*note.length)
     randomnotedisplay.innerHTML = note[randomnote];
     randomnotedisplay.style.display="block";
 })
 
 function randomnotegenerating(event){
-    randomnote = Math.floor(Math.random()*note.length)
+    let availablenotes = [];
+
+    for(let i=0;i<note.length;i++)
+        if(notecount[note[i]]<notelimit[note[i]])
+            availablenotes.push(i);
+    if(availablenotes.length==0){
+        gamestarted=false;
+        randomnotedisplay.innerHTML = "You somehow did it, congrats!";
+        startbutton.disabled=false;
+        if(score>highscore){
+        highscore=score;
+        localStorage.setItem("fretshighscore", highscore); 
+        highscoredisplay.innerHTML='Your best score was: <span style="color: white">' + highscore + '</span>';}
+        return;
+    }
+    let randomnoteindex = Math.floor(Math.random()*availablenotes.length)
+    randomnote = availablenotes[randomnoteindex];
     randomnotedisplay.innerHTML = note[randomnote];
 }
 
@@ -182,3 +205,29 @@ for(let i=0;i<dottedfrets.length;i++){
         dot1.style.gridColumn=dottedfrets[i]+1;
     }
 }
+
+let notelimit={};
+for(let i=0;i<note.length;i++)
+    notelimit[note[i]]=0;
+
+for(let i=0;i<6;i++)
+    for(let j=0;j<=24;j++)
+        notelimit[fretboardmatrix[i][j]]++;
+
+practicemodebutton.addEventListener("click",function(event){
+    mainmenu.style.display="none";
+    practicemode.style.display="block";
+})
+
+logohomebutton.addEventListener("click",function(event){
+    mainmenu.style.display="block";
+    practicemode.style.display="none";
+    resetfretboard();
+    gamestarted=false;
+    randomnotedisplay.style.display="none";
+    selectednote.innerHTML="";
+    startbutton.disabled=false;
+    score=0;
+    scoredisplay.innerHTML=" ";
+    
+})
