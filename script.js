@@ -231,3 +231,25 @@ logohomebutton.addEventListener("click",function(event){
     scoredisplay.innerHTML=" ";
     
 })
+
+let contactpopupbg = document.getElementById("contactpopupbg");
+let contactpopupclosebutton = document.getElementById("contactpopupclosebutton");
+
+contactbutton.addEventListener("click",function(event){
+    contactpopupbg.classList.add("open");
+})
+
+contactpopupclosebutton.addEventListener("click",function(event){
+    contactpopupbg.classList.remove("open");
+})
+
+contactpopupbg.addEventListener("click",function(event){
+    if(event.target===contactpopupbg)
+        contactpopupbg.classList.remove("open");
+})
+
+document.addEventListener("keydown",function(event){
+    if(event.key==="Escape"){
+        contactpopupbg.classList.remove("open");
+    }
+})
