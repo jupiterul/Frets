@@ -234,6 +234,7 @@ logohomebutton.addEventListener("click",function(event){
 
 let contactpopupbg = document.getElementById("contactpopupbg");
 let contactpopupclosebutton = document.getElementById("contactpopupclosebutton");
+let contactbutton = document.getElementById("contactbutton");
 
 contactbutton.addEventListener("click",function(event){
     contactpopupbg.classList.add("open");
