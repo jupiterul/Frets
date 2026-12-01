@@ -3,7 +3,7 @@ let fretboard =  document.getElementById("fretboard")
 console.log(fretboard);
 let note = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 let string = ["E", "B", "G", "D", "A", "E"]
-let highscore=Number(localStorage.getItem("fretshighscore")) || 0;
+let highscore=0;
 
 /*
 for(let i=0;i<6;i++){
@@ -79,6 +79,11 @@ function clickednoteonfretboard(event){
         setTimeout(function(){answer.innerHTML="";}, dissapeardelay);
         setTimeout(function(){selectednote.innerHTML="";}, dissapeardelay);
         score++;
+        if(score>highscore){
+            highscore=score;
+            localStorage.setItem(modes[gamemode].hsKey, highscore);
+            highscoredisplay.innerHTML = 'Your best score was: <span style="color: white">' + highscore + '</span>';
+        }
         scoredisplay.innerHTML="Current score: " + score + "<br><span style='color:white'>Keep going!</span>";
         randomnotegenerating(event);
     }
@@ -88,7 +93,7 @@ function clickednoteonfretboard(event){
         setTimeout(function(){answer.innerHTML="";}, dissapeardelay);
         if(score>highscore){
         highscore=score;
-        localStorage.setItem("fretshighscore", highscore);
+        localStorage.setItem(modes[gamemode].hsKey, highscore);
         }
         highscoredisplay.innerHTML='Your best score was: <span style="color: white">' + highscore + '</span>';
         score=0;
@@ -164,7 +169,7 @@ function randomnotegenerating(event){
         startbutton.disabled=false;
         if(score>highscore){
         highscore=score;
-        localStorage.setItem("fretshighscore", highscore); 
+        localStorage.setItem(modes[gamemode].hsKey, highscore); 
         highscoredisplay.innerHTML='Your best score was: <span style="color: white">' + highscore + '</span>';}
         return;
     }
@@ -218,19 +223,6 @@ for(let i=0;i<6;i++)
     for(let j=0;j<=24;j++)
         notelimit[fretboardmatrix[i][j]]++;
 
-logohomebutton.addEventListener("click",function(event){
-    mainmenu.style.display="block";
-    practicemode.style.display="none";
-    resetfretboard();
-    gamestarted=false;
-    randomnotedisplay.style.display="none";
-    selectednote.innerHTML="";
-    startbutton.disabled=false;
-    score=0;
-    scoredisplay.innerHTML=" ";
-    
-})
-
 let contactpopupbg = document.getElementById("contactpopupbg");
 let contactpopupclosebutton = document.getElementById("contactpopupclosebutton");
 let contactbutton = document.getElementById("contactbutton");
@@ -271,29 +263,78 @@ if(audioContext.state == "suspended"){
     soundonoffbutton.classList.toggle("muted", !soundtoggle);
 });
 
+logohomebutton.addEventListener("click",function(event){
+    gamemode=null;
+    gamemodearea.style.display="none";
+    mainmenu.style.display="block";
+    practicemode.style.display="none";
+    resetfretboard();
+    gamestarted=false;
+    randomnotedisplay.style.display="none";
+    selectednote.innerHTML="";
+    startbutton.disabled=false;
+    score=0;
+    scoredisplay.innerHTML=" ";
+    practicemodetitle.style.display="none";
+    highscoredisplay.style.display="none";
+    timedmode.style.display = "none";
+    practicemode.style.display = "none";
+})
+
+const modes = {
+    practice: {
+        title: "Practice Mode",
+        hsKey: "highscore",
+        showHighscore: true
+    },
+    timed: {
+        title: "Timed Mode",
+        hsKey: "highscore2",
+        showHighscore: false
+    }
+};
+
 let gamemode = null;
+let practicemodetitle = document.getElementById("practicemodetitle");
+let timedmode = document.getElementById("timedmode");
+let timedmodetitle = document.getElementById("timedmodetitle");
+
+function entermode(modename){
+    const mode = modes[modename];
+    if(!mode) return;
+
+    gamemode = modename;
+    score = 0;
+
+    highscore = Number(localStorage.getItem(mode.hsKey)) || 0;
+
+    practicemode.style.display = modename === "practice" ? "block" : "none";
+    timedmode.style.display = modename === "timed" ? "block" : "none";
+
+    practicemodetitle.style.display = modename === "practice" ? "block" : "none";
+    timedmodetitle.style.display = modename === "timed" ? "block" : "none";
+
+    practicemodetitle.textContent = mode.title;
+    
+
+    highscoredisplay.innerHTML =
+        'Your best score was: <span style="color: white">' + highscore + '</span>';
+
+    highscoredisplay.style.display = mode.showHighscore ? "block" : "none";
+
+    gamemodearea.style.display = "block";
+    mainmenu.style.display = "none";
+}
+
+gamemodearea.style.display="none";
 
 practicemodebutton.addEventListener("click",function(event){
-    mainmenu.style.display="none";
-    practicemode.style.display="block";
-    gamemode = "practice";
-    highscoredisplay.style.display="block";
+    entermode("practice");
 })
-
 
 timedmodebutton.addEventListener("click",function(event){
-    mainmenu.style.display="none";
-    practicemode.style.display="block";
-    gamemode = "timed";
-    highscoredisplay.style.display="none";
+    entermode("timed")
 })
-
-if(gamemode=="timed")
-    highscoredisplay.style.display="none";
-
-if(gamemode=="practice")
-    highscoredisplay.style.display="block";
-
 
 
 

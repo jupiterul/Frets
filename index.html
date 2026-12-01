@@ -44,23 +44,29 @@
         <div id="menucards">
             <button id="practicemodebutton" type="button" class="cardbutton">
                 <span  class="card-title">Practice</span>
-                <span class="card-desc">Feel free to practice finding the notes without any pressure.</span>
+                <span class="card-desc">Feel free to practice finding random generated notes without any pressure.</span>
                 
             </button>
             <button id="timedmodebutton" type="button" class="cardbutton">
-                <span  class="card-title">Timed Mode</span>
-                <span class="card-desc">Try to find as many notes as possible in a given time.</span>
+                <span  class="card-title">Timed Mode<br>coming soon...</br></span>
+                <span class="card-desc">Try to find as many random generated notes as possible in a given time.</span>
                 
             </button>
         </div>
     </div>
 
-    <div id="practicemode">
-        <h2>Practice mode</h2>
-         <div id="scores">
-                <div id="highscore"></div>
-                <div id="score"></div>
+        <div id="practicemode">
+             <h2 id="practicemodetitle" style="display: none;">Practice mode</h2>
+                <div id="scores">
+                         <div id="highscore"></div>
+                       <div id="score"></div>
+                 </div>
+           </div>
+
+         <div id="timedmode">
+             <h2 id="timedmodetitle" style="display: none;">Timed Mode</h2>
          </div>
+     
         <div id="gamemodearea">
             <div id="fretboardscroll">
                 <div id="fretboard" class="grid"></div>
@@ -71,10 +77,9 @@
                 <div id="randomnotedisplay"></div>
                 <div id="answer"></div>
             </div>
-        </div>
-        <button type="button" id="soundonoffbutton" class="soundtoggle">sound: on</button>
-     </div>
-     
+            <button type="button" id="soundonoffbutton" class="soundtoggle">sound: on</button>
+         </div>
+
      <div id="contact">
         <button type="button" id="contactbutton">contact me</button>
      </div>
