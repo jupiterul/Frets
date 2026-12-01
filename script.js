@@ -218,11 +218,6 @@ for(let i=0;i<6;i++)
     for(let j=0;j<=24;j++)
         notelimit[fretboardmatrix[i][j]]++;
 
-practicemodebutton.addEventListener("click",function(event){
-    mainmenu.style.display="none";
-    practicemode.style.display="block";
-})
-
 logohomebutton.addEventListener("click",function(event){
     mainmenu.style.display="block";
     practicemode.style.display="none";
@@ -259,7 +254,57 @@ document.addEventListener("keydown",function(event){
     }
 })
 
+let soundonoffbutton = document.getElementById("soundonoffbutton");
+let soundtoggle = true;
+
+soundonoffbutton.addEventListener("click", function(event){
+    soundtoggle = !soundtoggle;
+
+if(audioContext.state == "suspended"){
+    audioContext.resume();
+}
+
+    masterGain.gain.cancelScheduledValues(audioContext.currentTime);
+    masterGain.gain.setTargetAtTime(soundtoggle ? 1 : 0, audioContext.currentTime, 0.01);
+
+    soundonoffbutton.textContent = soundtoggle ? "sound: on" : "sound: off";
+    soundonoffbutton.classList.toggle("muted", !soundtoggle);
+});
+
+let gamemode = null;
+
+practicemodebutton.addEventListener("click",function(event){
+    mainmenu.style.display="none";
+    practicemode.style.display="block";
+    gamemode = "practice";
+    highscoredisplay.style.display="block";
+})
+
+
+timedmodebutton.addEventListener("click",function(event){
+    mainmenu.style.display="none";
+    practicemode.style.display="block";
+    gamemode = "timed";
+    highscoredisplay.style.display="none";
+})
+
+if(gamemode=="timed")
+    highscoredisplay.style.display="none";
+
+if(gamemode=="practice")
+    highscoredisplay.style.display="block";
+
+
+
+
+
+
+
+
 let audioContext = new AudioContext();
+let masterGain = audioContext.createGain();
+masterGain.gain.value=1;
+masterGain.connect(audioContext.destination);
 let loadedStringSamples = [[], [], [], [], [], []];
 
 const stringSampleDefinitions = [
@@ -375,6 +420,7 @@ function playnote(frequency, stringIndex = 0, fret = 0) {
     source.buffer = chosen.buffer;
     source.playbackRate.value = targetFreq / chosen.freq;
 
-    source.connect(audioContext.destination);
+    source.connect(masterGain);
     source.start();
 }
+
