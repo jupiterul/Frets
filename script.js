@@ -60,6 +60,10 @@ function clickednoteonfretboard(event){
 
     clickednote = fretboardmatrix[clickedstring][clickedfret];
     
+   if (clickedstring !== undefined && clickedfret !== undefined) {
+    playnote(getNoteFrequency(clickedstring, clickedfret), clickedstring, clickedfret);
+}
+
     if(clickedfret!=0){
     event.target.textContent = clickednote;
     event.target.classList.add("selected");}
@@ -254,3 +258,123 @@ document.addEventListener("keydown",function(event){
         contactpopupbg.classList.remove("open");
     }
 })
+
+let audioContext = new AudioContext();
+let loadedStringSamples = [[], [], [], [], [], []];
+
+const stringSampleDefinitions = [
+    [
+        { fret: 0, url: "./assets/sounds/GuitarClean_E4_humbucker_finger.wav" },
+        { fret: 12, url: "./assets/sounds/GuitarClean_E5_humbucker_finger.wav" }
+    ],
+    [
+        { fret: 0, url: "./assets/sounds/GuitarClean_B3_humbucker_finger.wav" },
+        { fret: 12, url: "./assets/sounds/GuitarClean_B4_humbucker_finger.wav" }
+    ],
+    [
+        { fret: 0, url: "./assets/sounds/GuitarClean_G3_humbucker_finger.wav" },
+        { fret: 12, url: "./assets/sounds/GuitarClean_G4_humbucker_finger.wav" }
+    ],
+    [
+        { fret: 0, url: "./assets/sounds/GuitarClean_D3_humbucker_finger.wav" },
+        { fret: 12, url: "./assets/sounds/GuitarClean_D4_humbucker_finger.wav" }
+    ],
+    [
+        { fret: 0, url: "./assets/sounds/GuitarClean_A2_humbucker_finger.wav" },
+        { fret: 12, url: "./assets/sounds/GuitarClean_A3_humbucker_finger.wav" }
+    ],
+    [
+        { fret: 0, url: "./assets/sounds/GuitarClean_E2_humbucker_finger.wav" },
+        { fret: 12, url: "./assets/sounds/GuitarClean_E3_humbucker_finger.wav" }
+    ]
+];
+
+let openstringmidivalue = [64, 59, 55, 50, 45, 40];
+
+function midiToFreq(midi) {
+    return 440 * Math.pow(2, (midi - 69) / 12);
+}
+
+async function loadGuitarSamples() {
+    for (let s = 0; s < stringSampleDefinitions.length; s++) {
+        const defs = stringSampleDefinitions[s];
+
+        const results = await Promise.allSettled(
+            defs.map(async (item) => {
+                const response = await fetch(item.url);
+                if (!response.ok) {
+                    throw new Error("HTTP " + response.status + " pentru " + item.url);
+                }
+                const arrayBuffer = await response.arrayBuffer();
+                const buffer = await audioContext.decodeAudioData(arrayBuffer);
+                const midi = openstringmidivalue[s] + Number(item.fret);
+
+                return {
+                    fret: Number(item.fret),
+                    midi,
+                    freq: midiToFreq(midi),
+                    buffer
+                };
+            })
+        );
+
+        loadedStringSamples[s] = results
+            .filter((r) => r.status === "fulfilled")
+            .map((r) => r.value)
+            .sort((a, b) => a.fret - b.fret);
+
+        results.forEach((r, i) => {
+            if (r.status === "rejected") {
+                console.warn("Coarda " + s + " sample " + i + " neîncărcat:", r.reason);
+            }
+        });
+    }
+
+    console.log("Sample-uri încărcate (12 corzi/poziții):", loadedStringSamples);
+}
+
+loadGuitarSamples();
+
+function pickBestSample(stringIndex, targetFret) {
+    const candidates = loadedStringSamples[Number(stringIndex)] || [];
+    if (candidates.length === 0) return null;
+
+    const fretNum = Number(targetFret);
+    let bestBelowOrEqual = null;
+
+    for (const sample of candidates) {
+        if (sample.fret <= fretNum) {
+            bestBelowOrEqual = sample;
+        }
+    }
+
+    return bestBelowOrEqual || candidates[0];
+}
+
+function getNoteFrequency(stringIndex, fret) {
+    const midinote = openstringmidivalue[Number(stringIndex)] + Number(fret);
+    return midiToFreq(midinote);
+}
+
+function playnote(frequency, stringIndex = 0, fret = 0) {
+    const idx = Number(stringIndex);
+    const fretNum = Number(fret);
+    const chosen = pickBestSample(idx, fretNum);
+
+    if (!chosen || !chosen.buffer) {
+        console.warn("Buffer lipsă pentru coarda " + idx + " la fretul " + fretNum);
+        return;
+    }
+
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+
+    const targetFreq = frequency || getNoteFrequency(idx, fretNum);
+    const source = audioContext.createBufferSource();
+    source.buffer = chosen.buffer;
+    source.playbackRate.value = targetFreq / chosen.freq;
+
+    source.connect(audioContext.destination);
+    source.start();
+}
