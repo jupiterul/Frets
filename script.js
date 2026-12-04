@@ -336,7 +336,75 @@ timedmodebutton.addEventListener("click",function(event){
     entermode("timed")
 })
 
+const menu = document.getElementById("menucards");
 
+[...menu.querySelectorAll(".cardbutton")].forEach(c => c.replaceWith(c.cloneNode(true)));
+//elimina addeventlistenerele("click") care pot interfera si curata fiecare card
+
+const cards = [...menu.querySelectorAll(".cardbutton")];
+let active = 0;
+let loop;
+let resume;
+
+function nextIndex(i) { return i === cards.length - 1 ? 0 : i + 1; }
+function prevIndex(i) { return i === 0 ? cards.length - 1 : i - 1; }
+
+function draw() {
+  const left = prevIndex(active);
+  const right = nextIndex(active);
+
+  cards.forEach((card, i) => {
+    card.classList.remove("center", "left", "right", "back");
+    if (i === active) card.classList.add("center");
+    else if (i === left) card.classList.add("left");
+    else if (i === right) card.classList.add("right");
+    else card.classList.add("back");
+  });
+}
+
+function moveRight() { active = nextIndex(active); draw(); }
+function moveLeft()  { active = prevIndex(active); draw(); }
+
+function pause() {
+  clearInterval(loop);
+  clearTimeout(resume);
+  resume = setTimeout(start, 3500);
+}
+
+function start() {
+  clearInterval(loop);
+  loop = setInterval(() => { if (gamemode === null) moveRight(); }, 3000);
+}
+
+cards.forEach((card, i) => {
+  card.addEventListener("click", () => {
+    pause();
+
+    if (i !== active) {
+      active = i;
+      draw();
+      return;
+    }
+
+    if (card.id === "practicemodebutton") entermode("practice");
+    if (card.id === "timedmodebutton") entermode("timed");
+  });
+});
+
+menu.addEventListener("wheel", pause, { passive: true });
+menu.addEventListener("touchstart", pause, { passive: true });
+
+draw();
+start();
+
+function leftIdx()  { return prevIndex(active); }
+function rightIdx() { return nextIndex(active); }
+
+menu.addEventListener("wheel", pause, { passive: true });
+menu.addEventListener("touchstart", pause, { passive: true });
+
+draw();
+start();
 
 
 
