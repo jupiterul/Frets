@@ -85,10 +85,28 @@ function clickednoteonfretboard(event){
             highscoredisplay.innerHTML = 'Your best score was: <span style="color: white">' + highscore + '</span>';
         }
         scoredisplay.innerHTML="Current score: " + score + "<br><span style='color:white'>Keep going!</span>";
-        randomnotegenerating(event);
+        if (gamemode === "timed") {
+    setTimeout(function() {
+        usednotepositions = [];
+        resetfretboard();
+
+        randomnote = Math.floor(Math.random() * note.length);
+        randomnotedisplay.innerHTML = note[randomnote];
+    }, 500);
+} else {
+    randomnotegenerating(event);
+}
     }
         else{
         selectednote.innerHTML = fretboardmatrix[clickedstring][clickedfret] + " string " + string[clickedstring] + " fret " + clickedfret;
+        if (gamemode === "timed") {
+          showmessage("WRONG");
+          setTimeout(function() {
+             answer.innerHTML = "";
+              selectednote.innerHTML = "";
+         }, dissapeardelay);
+         return;
+        }
         showmessage("WRONG")
         setTimeout(function(){answer.innerHTML="";}, dissapeardelay);
         if(score>highscore){
@@ -155,6 +173,9 @@ startbutton.addEventListener("click",function(event){
     randomnote = Math.floor(Math.random()*note.length)
     randomnotedisplay.innerHTML = note[randomnote];
     randomnotedisplay.style.display="block";
+    if (gamemode === "timed") {
+    starttimer();
+}
 })
 
 function randomnotegenerating(event){
@@ -192,7 +213,29 @@ let answer = document.getElementById("answer")
     return(note[randomnote]==clickednote);
 }
 
-let gamestarted = false;
+let timeLeft = 60;
+let timedInterval = null;
+let timerdisplay = document.getElementById("timer");
+
+function starttimer() {
+    clearInterval(timedInterval);
+
+    timeLeft = 60;
+    timerdisplay.textContent = timeLeft;
+
+    timedInterval = setInterval(function() {
+        timeLeft--;
+        timerdisplay.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+            clearInterval(timedInterval);
+            gamestarted = false;
+            startbutton.disabled = false;
+
+            randomnotedisplay.textContent = "Time's up! Score: " + score;
+        }
+    }, 1000);
+}
 
 let dottedfrets = [3, 5, 7, 9, 12, 15, 17, 19, 21]
 
@@ -267,9 +310,13 @@ logohomebutton.addEventListener("click",function(event){
     gamemode=null;
     gamemodearea.style.display="none";
     mainmenu.style.display="block";
+    quotearea.style.display = "block";
     practicemode.style.display="none";
     resetfretboard();
     gamestarted=false;
+    clearInterval(timedInterval);
+    timeLeft = 60;
+    timerdisplay.textContent = timeLeft;
     randomnotedisplay.style.display="none";
     selectednote.innerHTML="";
     startbutton.disabled=false;
@@ -278,6 +325,8 @@ logohomebutton.addEventListener("click",function(event){
     practicemodetitle.style.display="none";
     highscoredisplay.style.display="none";
     timedmode.style.display = "none";
+    timedmodetitle.style.display = "none";
+    timerdisplay.style.display = "none";
     practicemode.style.display = "none";
 })
 
@@ -310,6 +359,7 @@ function entermode(modename){
 
     practicemode.style.display = modename === "practice" ? "block" : "none";
     timedmode.style.display = modename === "timed" ? "block" : "none";
+    timerdisplay.style.display = modename === "timed" ? "block" : "none";
 
     practicemodetitle.style.display = modename === "practice" ? "block" : "none";
     timedmodetitle.style.display = modename === "timed" ? "block" : "none";
@@ -324,16 +374,19 @@ function entermode(modename){
 
     gamemodearea.style.display = "block";
     mainmenu.style.display = "none";
+    quotearea.style.display = "none";
 }
 
 gamemodearea.style.display="none";
 
 practicemodebutton.addEventListener("click",function(event){
     entermode("practice");
+    togglequotes();
 })
 
 timedmodebutton.addEventListener("click",function(event){
     entermode("timed")
+    togglequotes();
 })
 
 const menu = document.getElementById("menucards");
@@ -531,5 +584,148 @@ function playnote(frequency, stringIndex = 0, fret = 0) {
 
     source.connect(masterGain);
     source.start();
+}
+
+const quotes = [
+    {
+        text: "Guitar is the best form of self-expression I know.",
+        author: "Slash"
+    },
+    {
+        text: "I believe every guitar player inherently has something unique about their playing.",
+        author: "Jimmy Page"
+    },
+    {
+        text: "Every time you pick up your guitar to play, play as if it's the last time.",
+        author: "Eric Clapton"
+    },
+    {
+        text: "Speed is a byproduct of good, slow practice.",
+        author: "Guthrie Govan"
+    },
+    {
+        text: "I just go where the guitar takes me.",
+        author: "Angus Young"
+    },
+    {
+        text: "I had no aspirations to be a musician, but I picked up a guitar and haven't put it down since.",
+        author: "Slash"
+    },
+    {
+        text: "The first time I went electric, when the sound came through the speakers, I couldn't believe it.",
+        author: "Jimmy Page"
+    },
+    {
+        text: "My strength is my determination. I just want to keep getting better.",
+        author: "Randy Rhoads"
+    },
+    {
+        text: "Guitars have been the obsession of my life.",
+        author: "Johnny Marr"
+    },
+    {
+        text: "I never wanted to sing. I just wanted to play rhythm guitar.",
+        author: "Kurt Cobain"
+    },
+    {
+        text: "I can teach someone how to make a guitar smoke.",
+        author: "Ace Frehley"
+    },
+    {
+        text: "The music is the most important thing, and the guitar is only the instrument.",
+        author: "Jerry Garcia"
+    },
+    {
+        text: "I started out playing guitar because Jimi Hendrix was my hero.",
+        author: "Joe Satriani"
+    },
+    {
+        text: "Doesn't matter what guitar you play, as long as you've got passion!",
+        author: "Eric Johnson"
+    },
+    {
+        text: "I want every girl in the world to pick up a guitar and start screaming.",
+        author: "Courtney Love"
+    },
+    {
+        text: "The first electric guitar I ever bought was a Les Paul copy.",
+        author: "Slash"
+    },
+    {
+        text: "I love music and I love guitar. I love solo guitar. I love riffs.",
+        author: "Slash"
+    },
+    {
+        text: "Everyone's approach to what can come out of six strings is different.",
+        author: "Jimmy Page"
+    },
+    {
+        text: "I just wanted to play rhythm guitar — hide in the back and just play.",
+        author: "Kurt Cobain"
+    },
+    {
+        text: "There are so many great things that you can strive for with guitar.",
+        author: "Slash"
+    }
+];
+
+const quote = document.getElementById("quote");
+const quoteauthor = document.getElementById("quoteauthor");
+const quotearea = document.getElementById("quotearea");
+
+let currentquote = -1;
+
+function changequote() {
+    let randomquote;
+
+    do {
+        randomquote = Math.floor(Math.random() * quotes.length);
+    } while (randomquote === currentquote && quotes.length > 1);
+
+    currentquote = randomquote;
+
+    quote.style.opacity = 0;
+
+    setTimeout(() => {
+    quote.textContent = '"' + quotes[currentquote].text + '"';
+    quoteauthor.textContent = "— " + quotes[currentquote].author;
+    quote.style.opacity = 1;
+}, 400);
+}
+
+changequote();
+setInterval(changequote, 8000);
+
+const particles = document.getElementById("particles");
+
+for (let i = 0; i < 85; i++) {
+    const star = document.createElement("span");
+    star.classList.add("star");
+
+    // Dimensiuni variate
+    const size = Math.random() < 0.12
+        ? Math.random() * 2.5 + 3
+        : Math.random() * 2 + 0.8;
+
+    const opacity = Math.random() * 0.65 + 0.2;
+    const glow = Math.random() * 12 + 3;
+    const duration = Math.random() * 25 + 18;
+    const delay = Math.random() * -40;
+    const drift = (Math.random() - 0.5) * 90;
+
+    star.style.setProperty("--left", Math.random() * 100 + "%");
+    star.style.setProperty("--size", size + "px");
+    star.style.setProperty("--opacity", opacity);
+    star.style.setProperty("--glow", glow + "px");
+    star.style.setProperty("--duration", duration + "s");
+    star.style.setProperty("--delay", delay + "s");
+    star.style.setProperty("--drift", drift + "px");
+
+    particles.appendChild(star);
+}
+
+function togglequotes() {
+    quotearea.style.display =
+        mainmenu.style.display === "none" ? "none" : "block";
 }
 
