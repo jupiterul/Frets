@@ -1,0 +1,21 @@
+
+{
+  "id": "/Frets/",
+  "name": "frets. — Guitar Fretboard Trainer",
+  "short_name": "frets.",
+  "description": "Interactive guitar fretboard note trainer.",
+  "start_url": "/Frets/",
+  "scope": "/Frets/",
+  "display": "standalone",
+  "background_color": "#0e0d2c",
+  "theme_color": "#0e0d2c",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/Frets/assets/icon/f1.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
