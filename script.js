@@ -1144,3 +1144,12 @@ function togglequotes() {
     quotearea.style.display =
         mainmenu.style.display === "none" ? "none" : "block";
 }
+
+
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/Frets/service-worker.js")
+            .then(() => console.log("Frets: Service Worker registered!"))
+            .catch(error => console.log("Service Worker error:", error));
+    });
+}
