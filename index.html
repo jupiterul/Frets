@@ -70,6 +70,14 @@
         </div>
     </div>
 
+    <div id="fretboardrangearea">
+         <label for="fretboardrangeselect">Frets number:</label>
+          <select id="fretboardrangeselect">
+                <option value="12">12</option>
+                <option value="24" selected>24</option>
+         </select>
+        </div>
+
     <div id="particles"></div>
 
 
@@ -82,10 +90,15 @@
            </div>
 
          <div id="timedmode">
-            <h2 id="timedmodetitle" style="display: none;">Timed Mode</h2>
-            <div id="timer">60</div>
+             <h2 id="timedmodetitle" style="display: none;">Timed Mode</h2>
+                <div id="timer">60</div>
+                 <div id="timedscores">
+                     <div id="timedhighscore"></div>
+                    <div id="timedscore"></div>
+                </div>
         </div>
-     
+        
+
         <div id="gamemodearea">
             <div id="fretboardscroll">
                 <div id="fretboard" class="grid"></div>
@@ -108,15 +121,39 @@
         <button type="button" id="contactbutton">contact me</button>
      </div>
 
-     <div id="contactpopupbg">
-        <div id="contactpopup">
-            <h2>Contact me</h2>
-            <button type="button" id="contactpopupclosebutton">x</button>
-            <p class="contacts">Discord: <a href="https://discord.com/users/855080429110427680">jupiterul</a></p>
-            <p class="contacts">Email: <a href="mailto:fretswebsite@gmail.com">fretswebsite@gmail.com</a></p>
-            <p class="contacts">Support the site: <a href="https://revolut.me/catalinmurdeala">revolut.me</a></p>
+     
+<div id="contactpopupbg">
+    <div id="contactpopup">
+        <button type="button" id="contactpopupclosebutton" aria-label="Close">×</button>
+
+        <h2>Get in touch</h2>
+        <p id="contactdescription">
+            Have a question, suggestion or maybe some feedback?
+            Reach me out!
+        </p>
+
+        <div class="contacts">
+            <span>Discord</span>
+            <a href="https://discord.com/users/855080429110427680">jupiterul</a>
         </div>
-     </div>
+
+        <div class="contacts">
+            <span>Email</span>
+            <a href="mailto:fretswebsite@gmail.com">fretswebsite@gmail.com</a>
+        </div>
+
+        <div class="contacts">
+            <span>Support frets.</span>
+            <a href="https://revolut.me/catalinmurdeala">Revolut</a>
+        </div>
+
+        <p id="contactfooter">frets. - Guitar Fretboard Trainer</p>
+    </div>
+</div>
+
+
+
+     
         <script src="script.js"></script>
     </body>
 </html>

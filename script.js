@@ -4,14 +4,35 @@ console.log(fretboard);
 let note = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 let string = ["E", "B", "G", "D", "A", "E"]
 let highscore=0;
+let score = 0;
+let dissapeardelay = 1500;
+let clickednote;
+let randomnote;
+let notecount={}
+let notelimit={};
+let usednotepositions = [];
+let fretboardmatrix = [];
+let fretboardmatrixhtml = "";
+let dottedfrets = [3, 5, 7, 9, 12, 15, 17, 19, 21]
+let timeLeft = 60;
+let timedInterval = null;
+
+let selectednote =  document.getElementById("selectednote")
+let scoredisplay = document.getElementById("score")
+let highscoredisplay = document.getElementById("highscore")
+let timedscoredisplay = document.getElementById("timedscore");
+let timedhighscoredisplay = document.getElementById("timedhighscore");
+let randomnotedisplay = document.getElementById("randomnotedisplay")
+let startbutton = document.getElementById("startbutton")
+let answer = document.getElementById("answer")
+let timerdisplay = document.getElementById("timer");
+let gamestarted = false;
 
 /*
 for(let i=0;i<6;i++){
     let openstringposition = note.indexOf(string[i]);
     console.log(openstringposition)
 }*/
-
-let fretboardmatrix = [];
 
 for(let i=0;i<6;i++){
     let openstringposition = note.indexOf(string[i]);
@@ -31,114 +52,72 @@ fretboardmatrixhtml +="</tr>";
 fretboardmatrixhtml += "</table>";
 */
 
-let fretboardmatrixhtml = "";
-for(let i=0;i<6;i++){
-    for(let j=0;j<=24;j++)
-        if(j==0)
-            fretboardmatrixhtml += "<div data-string='" + i + "' data-fret='" + j + "'data-openstring='" + string[i] + "'>" + "</div>";
-        else
-             fretboardmatrixhtml += "<div data-string='" + i + "' data-fret='" + j + "'>" + "</div>";
-}
+let fretboardrange = 24;
+let fretboardrangeselect = document.getElementById("fretboardrangeselect");
 
-fretboard.innerHTML = fretboardmatrixhtml;
+function generatefretboard(){
+    fretboardmatrixhtml = "";
 
-let selectednote =  document.getElementById("selectednote")
-let clickednote;
-
-let usednotepositions = [];
-function clickednoteonfretboard(event){
-    if (gamestarted==false)
-        return;
-
-    let clickedstring=event.target.dataset.string;
-    let clickedfret=event.target.dataset.fret;
-
-    if(usednotepositions.indexOf(clickedstring + ":" + clickedfret)==-1)
-        usednotepositions.push(clickedstring + ":" + clickedfret);
-    else
-         return;
-
-    clickednote = fretboardmatrix[clickedstring][clickedfret];
-    
-   if (clickedstring !== undefined && clickedfret !== undefined) {
-    playnote(getNoteFrequency(clickedstring, clickedfret), clickedstring, clickedfret);
-}
-
-    if(clickedfret!=0){
-    event.target.textContent = clickednote;
-    event.target.classList.add("selected");}
-
-     if(!checkanswer(clickednote)){
-        event.target.classList.add("wrong");
-     }
-
-    if (checkanswer(clickednote)){
-        notecount[clickednote]++;
-        selectednote.innerHTML = fretboardmatrix[clickedstring][clickedfret] + " String " + string[clickedstring] + "<br>Fret " + clickedfret;
-        showmessage("RIGHT")
-        setTimeout(function(){answer.innerHTML="";}, dissapeardelay);
-        setTimeout(function(){selectednote.innerHTML="";}, dissapeardelay);
-        score++;
-        if(score>highscore){
-            highscore=score;
-            localStorage.setItem(modes[gamemode].hsKey, highscore);
-            highscoredisplay.innerHTML = 'Your best score was: <span style="color: white">' + highscore + '</span>';
-        }
-        scoredisplay.innerHTML="Current score: " + score + "<br><span style='color:white'>Keep going!</span>";
-        if (gamemode === "timed") {
-    setTimeout(function() {
-        usednotepositions = [];
-        resetfretboard();
-
-        randomnote = Math.floor(Math.random() * note.length);
-        randomnotedisplay.innerHTML = note[randomnote];
-    }, 500);
-} else {
-    randomnotegenerating(event);
-}
+    for(let i=0;i<6;i++){
+        for(let j=0;j<=fretboardrange;j++)
+            if(j==0)
+                fretboardmatrixhtml += "<div data-string='" + i + "' data-fret='" + j + "'data-openstring='" + string[i] + "'>" + "</div>";
+            else
+                fretboardmatrixhtml += "<div data-string='" + i + "' data-fret='" + j + "'>" + "</div>";
     }
-        else{
-        selectednote.innerHTML = fretboardmatrix[clickedstring][clickedfret] + " string " + string[clickedstring] + " fret " + clickedfret;
-        if (gamemode === "timed") {
-          showmessage("WRONG");
-          setTimeout(function() {
-             answer.innerHTML = "";
-              selectednote.innerHTML = "";
-         }, dissapeardelay);
-         return;
-        }
-        showmessage("WRONG")
-        setTimeout(function(){answer.innerHTML="";}, dissapeardelay);
-        if(score>highscore){
-        highscore=score;
-        localStorage.setItem(modes[gamemode].hsKey, highscore);
-        }
-        highscoredisplay.innerHTML='Your best score was: <span style="color: white">' + highscore + '</span>';
-        score=0;
-        usednotepositions=[];
-        setTimeout(function(){
-        resetfretboard();
-        randomnotedisplay.style.display="none";
-        selectednote.innerHTML="";
-        startbutton.disabled=false;
-        },dissapeardelay);
-        scoredisplay.innerHTML="Current score: " + score + "<br><span style='color:white'>Get better :P</span>";
-        gamestarted=false;
-        return;
-}}
 
-let dissapeardelay = 1500;
+    fretboard.innerHTML = fretboardmatrixhtml;
+
+    fretboard.insertAdjacentHTML("beforeend",'<div id="dots"></div>');
+    dots = document.getElementById("dots");
+
+    for(let i=0;i<dottedfrets.length;i++){
+        if(dottedfrets[i] <= fretboardrange){
+            if(dottedfrets[i]!=12){
+                let dot = document.createElement("div");
+                dots.appendChild(dot);
+                dot.dataset.dottedfrets=dottedfrets[i];
+                dot.style.gridColumn=dottedfrets[i]+1;
+            }
+            else{
+                let dot1 = document.createElement("div");
+                dots.appendChild(dot1);
+                dot1.classList.add("dot1");
+                dot1.dataset.dottedfrets=dottedfrets[i];
+                dot1.style.gridColumn=dottedfrets[i]+1;
+            }
+        }
+    }
+
+    fretboard.classList.toggle("half-range", fretboardrange === 12);
+
+    for(let i=0;i<note.length;i++)
+        notelimit[note[i]]=0;
+
+    for(let i=0;i<6;i++)
+        for(let j=0;j<=fretboardrange;j++)
+            notelimit[fretboardmatrix[i][j]]++;
+}
+
+generatefretboard();
+
+fretboardrangeselect.addEventListener("change",function(){
+    if(gamestarted)
+        return;
+
+    fretboardrange = Number(fretboardrangeselect.value);
+
+    resetfretboard();
+    usednotepositions = [];
+
+    generatefretboard();
+});
+
+highscoredisplay.innerHTML='Your best score was: <span style="color: white">' + highscore + '</span>';
 
 function showmessage(message){
     answer.innerHTML=message;
 }
-fretboard.addEventListener("click",clickednoteonfretboard);
-
-let scoredisplay = document.getElementById("score")
-let score = 0;
-let highscoredisplay = document.getElementById("highscore")
-highscoredisplay.innerHTML='Your best score was: <span style="color: white">' + highscore + '</span>';
-
 
 function resetfretboard(event){
     let allnotes=fretboard.querySelectorAll("div[data-fret]");
@@ -149,34 +128,17 @@ function resetfretboard(event){
 }
 
 /*
-let startbutton = document.getElementById("startbutton")
-startbutton.addEventListener("click",function(event){
-    console.log("start was pressed");
-})
+    function checkanswer (clickednote){
+        if (note[randomnote] == clickednote)
+            answer.innerHTML = "Right";
+         else
+            answer.innerHTML = "Wrong";
+    }
 */
 
-let randomnotedisplay = document.getElementById("randomnotedisplay")
-let startbutton = document.getElementById("startbutton")
-let randomnote;
-let notecount={}
-
-startbutton.addEventListener("click",function(event){
-    startbutton.disabled=true;
-    gamestarted=true;
-    resetfretboard();
-    usednotepositions = [];
-    score=0;
-    highscoredisplay.innerHTML='Your best score was: <span style="color: white">' + highscore + '</span>';
-    scoredisplay.innerHTML="Current score: " + score + "<br><span style='color:white'>Keep going!</span>";
-    for(let i=0;i<note.length;i++)
-        notecount[note[i]]=0;
-    randomnote = Math.floor(Math.random()*note.length)
-    randomnotedisplay.innerHTML = note[randomnote];
-    randomnotedisplay.style.display="block";
-    if (gamemode === "timed") {
-    starttimer();
+    function checkanswer (clickednote){
+    return(note[randomnote]==clickednote);
 }
-})
 
 function randomnotegenerating(event){
     let availablenotes = [];
@@ -199,24 +161,6 @@ function randomnotegenerating(event){
     randomnotedisplay.innerHTML = note[randomnote];
 }
 
-let answer = document.getElementById("answer")
-/*
-    function checkanswer (clickednote){
-        if (note[randomnote] == clickednote)
-            answer.innerHTML = "Right";
-         else
-            answer.innerHTML = "Wrong";
-    }
-*/
-
-    function checkanswer (clickednote){
-    return(note[randomnote]==clickednote);
-}
-
-let timeLeft = 60;
-let timedInterval = null;
-let timerdisplay = document.getElementById("timer");
-
 function starttimer() {
     clearInterval(timedInterval);
 
@@ -237,34 +181,153 @@ function starttimer() {
     }, 1000);
 }
 
-let dottedfrets = [3, 5, 7, 9, 12, 15, 17, 19, 21]
+function handlepracticeanswer(event, clickednote, clickedstring, clickedfret) {
+    if(checkanswer(clickednote)){
+        notecount[clickednote]++;
+        selectednote.innerHTML = fretboardmatrix[clickedstring][clickedfret] + " String " + string[clickedstring] + "<br>Fret " + clickedfret;
+        showmessage("RIGHT");
+        setTimeout(function(){answer.innerHTML="";}, dissapeardelay);
+        setTimeout(function(){selectednote.innerHTML="";}, dissapeardelay);
 
-fretboard.insertAdjacentHTML("beforeend",'<div id="dots"></div>')
-let dots = document.getElementById("dots");
+        score++;
+        if(score>highscore){
+            highscore=score;
+            localStorage.setItem(modes[gamemode].hsKey, highscore);
+            highscoredisplay.innerHTML = 'Your best score was: <span style="color: white">' + highscore + '</span>';
+        }
 
-
-for(let i=0;i<dottedfrets.length;i++){
-    if(dottedfrets[i]!=12){
-    let dot = document.createElement("div");
-    dots.appendChild(dot);
-    dot.dataset.dottedfrets=dottedfrets[i];
-    dot.style.gridColumn=dottedfrets[i]+1;}
+        scoredisplay.innerHTML="Current score: " + score + "<br><span style='color:white'>Keep going!</span>";
+        randomnotegenerating(event);
+    }
     else{
-        let dot1 = document.createElement("div");
-        dots.appendChild(dot1);
-        dot1.classList.add("dot1");
-        dot1.dataset.dottedfrets=dottedfrets[i];
-        dot1.style.gridColumn=dottedfrets[i]+1;
+        selectednote.innerHTML = fretboardmatrix[clickedstring][clickedfret] + " string " + string[clickedstring] + " fret " + clickedfret;
+        showmessage("WRONG");
+        setTimeout(function(){answer.innerHTML="";}, dissapeardelay);
+
+        if(score>highscore){
+            highscore=score;
+            localStorage.setItem(modes[gamemode].hsKey, highscore);
+        }
+
+        highscoredisplay.innerHTML='Your best score was: <span style="color: white">' + highscore + '</span>';
+        score=0;
+        usednotepositions=[];
+        setTimeout(function(){
+            resetfretboard();
+            randomnotedisplay.style.display="none";
+            selectednote.innerHTML="";
+            startbutton.disabled=false;
+        },dissapeardelay);
+
+        scoredisplay.innerHTML="Current score: " + score + "<br><span style='color:white'>Get better :P</span>";
+        gamestarted=false;
     }
 }
 
-let notelimit={};
-for(let i=0;i<note.length;i++)
-    notelimit[note[i]]=0;
 
-for(let i=0;i<6;i++)
-    for(let j=0;j<=24;j++)
-        notelimit[fretboardmatrix[i][j]]++;
+function handletimedanswer(event, clickednote, clickedstring, clickedfret) {
+    if(checkanswer(clickednote)){
+        notecount[clickednote]++;
+        selectednote.innerHTML = fretboardmatrix[clickedstring][clickedfret] + " String " + string[clickedstring] + "<br>Fret " + clickedfret;
+        showmessage("RIGHT");
+
+        setTimeout(function(){answer.innerHTML="";}, dissapeardelay);
+        setTimeout(function(){selectednote.innerHTML="";}, dissapeardelay);
+
+        score++;
+        if(score>highscore){
+            highscore=score;
+            localStorage.setItem(modes[gamemode].hsKey, highscore);
+            timedhighscoredisplay.innerHTML = 'Your best score was: <span style="color: white">' + highscore + '</span>';
+        }
+
+        timedscoredisplay.innerHTML="Current score: " + score + "<br><span style='color:white'>Keep going!</span>";
+
+        setTimeout(function(){
+            randomnote = Math.floor(Math.random() * note.length);
+            randomnotedisplay.innerHTML = note[randomnote];
+        }, 500);
+    }
+    else{
+        selectednote.innerHTML = fretboardmatrix[clickedstring][clickedfret] + " string " + string[clickedstring] + " fret " + clickedfret;
+        showmessage("WRONG");
+
+        setTimeout(function(){
+            answer.innerHTML="";
+            selectednote.innerHTML="";
+            event.target.textContent="";
+            event.target.classList.remove("selected");
+            event.target.classList.remove("wrong");
+
+            let positionindex = usednotepositions.indexOf(clickedstring + ":" + clickedfret);
+            if(positionindex !== -1)
+                usednotepositions.splice(positionindex, 1);
+        }, dissapeardelay);
+    }
+}
+
+
+function clickednoteonfretboard(event){
+    if (gamestarted==false)
+        return;
+
+    let clickedstring=event.target.dataset.string;
+    let clickedfret=event.target.dataset.fret;
+
+    if(clickedstring === undefined || clickedfret === undefined)
+        return;
+
+    if(usednotepositions.indexOf(clickedstring + ":" + clickedfret)!==-1)
+        return;
+
+    usednotepositions.push(clickedstring + ":" + clickedfret);
+
+    clickednote = fretboardmatrix[clickedstring][clickedfret];
+
+    playnote(getNoteFrequency(clickedstring, clickedfret), clickedstring, clickedfret);
+
+    if(clickedfret!=0){
+        event.target.textContent = clickednote;
+        event.target.classList.add("selected");
+    }
+
+    if(!checkanswer(clickednote)){
+        event.target.classList.add("wrong");
+    }
+
+    if(gamemode === "timed")
+        handletimedanswer(event, clickednote, clickedstring, clickedfret);
+    else
+        handlepracticeanswer(event, clickednote, clickedstring, clickedfret);
+}
+
+/*
+let startbutton = document.getElementById("startbutton")
+startbutton.addEventListener("click",function(event){
+    console.log("start was pressed");
+})
+*/
+
+fretboard.addEventListener("click",clickednoteonfretboard);
+
+startbutton.addEventListener("click",function(event){
+    startbutton.disabled=true;
+    gamestarted=true;
+    resetfretboard();
+    usednotepositions = [];
+    score=0;
+    highscoredisplay.innerHTML='Your best score was: <span style="color: white">' + highscore + '</span>';
+    timedscoredisplay.innerHTML = scoredisplay.innerHTML;
+    scoredisplay.innerHTML="Current score: " + score + "<br><span style='color:white'>Keep going!</span>";
+    for(let i=0;i<note.length;i++)
+        notecount[note[i]]=0;
+    randomnote = Math.floor(Math.random()*note.length)
+    randomnotedisplay.innerHTML = note[randomnote];
+    randomnotedisplay.style.display="block";
+    if (gamemode === "timed") {
+    starttimer();
+}
+})
 
 let contactpopupbg = document.getElementById("contactpopupbg");
 let contactpopupclosebutton = document.getElementById("contactpopupclosebutton");
@@ -306,6 +369,64 @@ if(audioContext.state == "suspended"){
     soundonoffbutton.classList.toggle("muted", !soundtoggle);
 });
 
+const modes = {
+    practice: {
+        title: "Practice Mode",
+        hsKey: "highscore",
+        showHighscore: true
+    },
+    timed: {
+        title: "Timed Mode",
+        hsKey: "highscore2",
+        showHighscore: false
+    }
+};
+
+let gamemode = null;
+let practicemodetitle = document.getElementById("practicemodetitle");
+let timedmode = document.getElementById("timedmode");
+let timedmodetitle = document.getElementById("timedmodetitle");
+let fretboardrangearea = document.getElementById("fretboardrangearea");
+
+
+function entermode(modename){
+    const mode = modes[modename];
+    if(!mode) return;
+
+    gamemode = modename;
+    score = 0;
+
+    highscore = Number(localStorage.getItem(mode.hsKey)) || 0;
+
+    fretboardrangearea.style.display = "block";
+    practicemode.style.display = modename === "practice" ? "block" : "none";
+    timedmode.style.display = modename === "timed" ? "block" : "none";
+    timerdisplay.style.display = modename === "timed" ? "block" : "none";
+
+    practicemodetitle.style.display = modename === "practice" ? "block" : "none";
+    timedmodetitle.style.display = modename === "timed" ? "block" : "none";
+
+    practicemodetitle.textContent = mode.title;
+    
+
+    highscoredisplay.innerHTML =
+        'Your best score was: <span style="color: white">' + highscore + '</span>';
+
+    timedhighscoredisplay.innerHTML =
+    'Your best score was: <span style="color: white">' + highscore + '</span>';
+
+    highscoredisplay.style.display = mode.showHighscore ? "block" : "none";
+
+    gamemodearea.style.display = "block";
+    mainmenu.style.display = "none";
+    quotearea.style.display = "none";
+    scoredisplay.style.display = "block";
+    timedscoredisplay.style.display = "block";
+    timedhighscoredisplay.style.display = "block";
+}
+
+gamemodearea.style.display="none";
+
 logohomebutton.addEventListener("click",function(event){
     gamemode=null;
     gamemodearea.style.display="none";
@@ -328,56 +449,8 @@ logohomebutton.addEventListener("click",function(event){
     timedmodetitle.style.display = "none";
     timerdisplay.style.display = "none";
     practicemode.style.display = "none";
+    fretboardrangearea.style.display = "none";
 })
-
-const modes = {
-    practice: {
-        title: "Practice Mode",
-        hsKey: "highscore",
-        showHighscore: true
-    },
-    timed: {
-        title: "Timed Mode",
-        hsKey: "highscore2",
-        showHighscore: false
-    }
-};
-
-let gamemode = null;
-let practicemodetitle = document.getElementById("practicemodetitle");
-let timedmode = document.getElementById("timedmode");
-let timedmodetitle = document.getElementById("timedmodetitle");
-
-function entermode(modename){
-    const mode = modes[modename];
-    if(!mode) return;
-
-    gamemode = modename;
-    score = 0;
-
-    highscore = Number(localStorage.getItem(mode.hsKey)) || 0;
-
-    practicemode.style.display = modename === "practice" ? "block" : "none";
-    timedmode.style.display = modename === "timed" ? "block" : "none";
-    timerdisplay.style.display = modename === "timed" ? "block" : "none";
-
-    practicemodetitle.style.display = modename === "practice" ? "block" : "none";
-    timedmodetitle.style.display = modename === "timed" ? "block" : "none";
-
-    practicemodetitle.textContent = mode.title;
-    
-
-    highscoredisplay.innerHTML =
-        'Your best score was: <span style="color: white">' + highscore + '</span>';
-
-    highscoredisplay.style.display = mode.showHighscore ? "block" : "none";
-
-    gamemodearea.style.display = "block";
-    mainmenu.style.display = "none";
-    quotearea.style.display = "none";
-}
-
-gamemodearea.style.display="none";
 
 practicemodebutton.addEventListener("click",function(event){
     entermode("practice");
@@ -401,6 +474,8 @@ let resume;
 
 function nextIndex(i) { return i === cards.length - 1 ? 0 : i + 1; }
 function prevIndex(i) { return i === 0 ? cards.length - 1 : i - 1; }
+function leftIdx()  { return prevIndex(active); }
+function rightIdx() { return nextIndex(active); }
 
 function draw() {
   const left = prevIndex(active);
@@ -449,19 +524,6 @@ menu.addEventListener("touchstart", pause, { passive: true });
 
 draw();
 start();
-
-function leftIdx()  { return prevIndex(active); }
-function rightIdx() { return nextIndex(active); }
-
-menu.addEventListener("wheel", pause, { passive: true });
-menu.addEventListener("touchstart", pause, { passive: true });
-
-draw();
-start();
-
-
-
-
 
 let audioContext = new AudioContext();
 let masterGain = audioContext.createGain();
@@ -702,7 +764,6 @@ for (let i = 0; i < 85; i++) {
     const star = document.createElement("span");
     star.classList.add("star");
 
-    // Dimensiuni variate
     const size = Math.random() < 0.12
         ? Math.random() * 2.5 + 3
         : Math.random() * 2 + 0.8;
@@ -728,4 +789,3 @@ function togglequotes() {
     quotearea.style.display =
         mainmenu.style.display === "none" ? "none" : "block";
 }
-
