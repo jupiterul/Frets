@@ -728,8 +728,9 @@ font-size: 18px;
   }
 
   #menucards {
-    touch-action: pan-y;
-    cursor: grab;
+     touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 #menucards.dragging {
@@ -851,29 +852,60 @@ font-size: 18px;
 }
 
 @media (max-width: 918px) {
+
+    body {
+        min-height: 100vh;
+        min-height: 100svh;
+        box-sizing: border-box;
+    }
+
     #sitefooter {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
+        position: static;
+        margin-top: auto;
+        flex-shrink: 0;
+
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "copyright contact"
+            "slogan slogan";
+
         align-items: center;
-        padding: 10px 15px;
+        gap: 5px;
+        padding: 8px 12px;
+        box-sizing: border-box;
+    }
+
+    #sitefooter p {
+        grid-area: copyright;
+        margin: 0;
+        text-align: left;
+        font-size: 9px;
     }
 
     #contact {
         position: static;
-        transform: none;
-        order: 2;
-        margin-right: 5px;
-    }
-
-    #sitefooter p {
-        order: 1;
+        grid-area: contact;
         margin: 0;
     }
 
-    #sitefooter span {
-        order: 3;
-        width: 100%;
-        text-align: center;
+    #contactbutton {
+        font-size: 11px;
+        padding: 5px 8px;
+        white-space: nowrap;
     }
+
+    #sitefooter span {
+        grid-area: slogan;
+        text-align: center;
+        font-size: 9px;
+    }
+    html {
+    scrollbar-width: none;
 }
+
+html::-webkit-scrollbar {
+    display: none;
+}
+}
+
