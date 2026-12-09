@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "frets-v1";
+const CACHE_NAME = "frets-v2";
 
 const FILES_TO_CACHE = [
     "/Frets/",
