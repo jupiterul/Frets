@@ -1147,9 +1147,19 @@ function togglequotes() {
 
 
 if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/Frets/service-worker.js")
-            .then(() => console.log("Frets: Service Worker registered!"))
-            .catch(error => console.log("Service Worker error:", error));
+    window.addEventListener("load", async () => {
+        try {
+            const registration = await navigator.serviceWorker.register(
+                "/Frets/service-worker.js"
+            );
+
+            registration.addEventListener("updatefound", () => {
+                console.log("Frets: New version found!");
+            });
+
+            console.log("Frets: Service Worker registered!");
+        } catch (error) {
+            console.log("Service Worker error:", error);
+        }
     });
 }
