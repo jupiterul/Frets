@@ -154,22 +154,22 @@ h3:hover{
 }
 
 .cardbutton.center {
-  transform: translateX(0) translateZ(30px) scale(1.04);
+  transform: translateX(var(--drag-x, 0px)) translateZ(30px) scale(1.04);
   opacity: 1;
   border-color: #665ff3;
   z-index: 3;
 }
 
 .cardbutton.left {
-    transform: translateX(-360px) translateZ(-40px) rotateY(12deg) scale(0.86);
+  transform: translateX(calc(-360px + var(--drag-x, 0px))) translateZ(-40px) rotateY(12deg) scale(0.86);
 }
 
 .cardbutton.right {
-    transform: translateX(360px) translateZ(-40px) rotateY(-12deg) scale(0.86);
+  transform: translateX(calc(360px + var(--drag-x, 0px))) translateZ(-40px) rotateY(-12deg) scale(0.86);
 }
 
 .cardbutton.back {
-  transform: translateX(0) translateZ(-120px) scale(0.75);
+  transform: translateX(var(--drag-x, 0px)) translateZ(-120px) scale(0.75);
   opacity: 0;
   pointer-events: none;
   z-index: 1;
@@ -522,10 +522,10 @@ h3:hover{
   cursor: pointer;
 }
 
-#contact{
-  position: fixed;
-  bottom: 10px;
-  right: 10px;
+#contact {
+    position: absolute;
+    right: 20px;
+    bottom: 0;
 }
 
 #contactbutton {
@@ -699,15 +699,15 @@ font-size: 18px;
     overflow: hidden;
   }
 
-  #menucards .cardbutton.left {
-    transform: translateX(-85%) scale(0.84);
+#menucards .cardbutton.left {
+    transform: translateX(calc(-85% + var(--drag-x, 0px))) scale(0.84);
     opacity: 0.18;
-  }
+}
 
-  #menucards .cardbutton.right {
-    transform: translateX(85%) scale(0.84);
+#menucards .cardbutton.right {
+    transform: translateX(calc(85% + var(--drag-x, 0px))) scale(0.84);
     opacity: 0.18;
-  }
+}
 
   #menucards .card-title,
   #menucards .card-desc {
@@ -726,6 +726,19 @@ font-size: 18px;
   #contactpopup{
     font-size: 15px;
   }
+
+  #menucards {
+    touch-action: pan-y;
+    cursor: grab;
+}
+
+#menucards.dragging {
+    cursor: grabbing;
+}
+
+#menucards.dragging .cardbutton {
+    transition: none;
+}
 }
 
 @media (max-width: 600px) {
@@ -824,4 +837,43 @@ font-size: 18px;
     display: none;
     text-align: right;
     margin-top: 10px;
+}
+
+#sitefooter {
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #77759e;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 918px) {
+    #sitefooter {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 15px;
+    }
+
+    #contact {
+        position: static;
+        transform: none;
+        order: 2;
+        margin-right: 5px;
+    }
+
+    #sitefooter p {
+        order: 1;
+        margin: 0;
+    }
+
+    #sitefooter span {
+        order: 3;
+        width: 100%;
+        text-align: center;
+    }
 }

@@ -493,6 +493,95 @@ function draw() {
 function moveRight() { active = nextIndex(active); draw(); }
 function moveLeft()  { active = prevIndex(active); draw(); }
 
+let startX = 0;
+let currentX = 0;
+let isDragging = false;
+let wasDragged = false;
+
+function selectCard(card) {
+    const i = cards.indexOf(card);
+
+    pause();
+
+    if (i !== active) {
+        active = i;
+        draw();
+        return;
+    }
+
+    if (card.id === "practicemodebutton") {
+        entermode("practice");
+        togglequotes();
+    }
+
+    if (card.id === "timedmodebutton") {
+        entermode("timed");
+        togglequotes();
+    }
+}
+
+let pressedCard = null;
+
+menu.addEventListener("pointerdown", function(event) {
+    if (event.pointerType === "mouse" && event.button !== 0)
+        return;
+
+    pressedCard = event.target.closest(".cardbutton");
+
+    pause();
+
+    startX = event.clientX;
+    currentX = startX;
+    isDragging = true;
+    wasDragged = false;
+
+    menu.setPointerCapture(event.pointerId);
+});
+
+menu.addEventListener("pointermove", function(event) {
+    if (!isDragging)
+        return;
+
+    currentX = event.clientX;
+
+    let distance = currentX - startX;
+
+    if (Math.abs(distance) > 3) {
+        wasDragged = true;
+        menu.classList.add("dragging");
+    }
+
+    if (wasDragged)
+        menu.style.setProperty("--drag-x", Math.max(-100, Math.min(100, distance)) + "px");
+});
+
+function stopDragging() {
+    if (!isDragging)
+        return;
+
+    isDragging = false;
+    menu.classList.remove("dragging");
+
+    let distance = currentX - startX;
+
+if (wasDragged && Math.abs(distance) > 25) {
+    if (distance < 0)
+        moveRight();
+    else
+        moveLeft();
+}
+else if (pressedCard) {
+    selectCard(pressedCard);
+}
+
+menu.style.setProperty("--drag-x", "0px");
+pressedCard = null;
+wasDragged = false;
+}
+
+menu.addEventListener("pointerup", stopDragging);
+menu.addEventListener("pointercancel", stopDragging);
+
 function pause() {
   clearInterval(loop);
   clearTimeout(resume);
@@ -504,20 +593,6 @@ function start() {
   loop = setInterval(() => { if (gamemode === null) moveRight(); }, 3000);
 }
 
-cards.forEach((card, i) => {
-  card.addEventListener("click", () => {
-    pause();
-
-    if (i !== active) {
-      active = i;
-      draw();
-      return;
-    }
-
-    if (card.id === "practicemodebutton") entermode("practice");
-    if (card.id === "timedmodebutton") entermode("timed");
-  });
-});
 
 menu.addEventListener("wheel", pause, { passive: true });
 menu.addEventListener("touchstart", pause, { passive: true });
@@ -728,7 +803,55 @@ const quotes = [
     {
         text: "There are so many great things that you can strive for with guitar.",
         author: "Slash"
-    }
+    },
+    {
+    text: "Music doesn't lie. If there is something to be changed in this world, then it can only happen through music.",
+    author: "Jimi Hendrix"
+},
+{
+    text: "The beautiful thing about learning is nobody can take it away from you.",
+    author: "B.B. King"
+},
+{
+    text: "I think the guitar is the greatest instrument in the world.",
+    author: "David Gilmour"
+},
+{
+    text: "You just have to keep going. You have to keep going.",
+    author: "Eddie Van Halen"
+},
+{
+    text: "The guitar is a small orchestra. It is polyphonic. Every string is a different color, a different voice.",
+    author: "Andrés Segovia"
+},
+{
+    text: "I don't practice. I just play.",
+    author: "Wes Montgomery"
+},
+{
+    text: "I want to make my guitar sing.",
+    author: "Stevie Ray Vaughan"
+},
+{
+    text: "The guitar is a very personal instrument.",
+    author: "Carlos Santana"
+},
+{
+    text: "Music is the shorthand of emotion.",
+    author: "Leo Tolstoy"
+},
+{
+    text: "One good thing about music, when it hits you, you feel no pain.",
+    author: "Bob Marley"
+},
+{
+    text: "Music is the strongest form of magic.",
+    author: "Marilyn Manson"
+},
+{
+    text: "A guitar is more than just a piece of wood and strings.",
+    author: "Brian May"
+}
 ];
 
 const quote = document.getElementById("quote");
