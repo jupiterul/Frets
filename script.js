@@ -1154,7 +1154,16 @@ if ("serviceWorker" in navigator) {
             );
 
             registration.addEventListener("updatefound", () => {
-                console.log("Frets: New version found!");
+                const newWorker = registration.installing;
+
+                newWorker.addEventListener("statechange", () => {
+                    if (
+                        newWorker.state === "activated" &&
+                        navigator.serviceWorker.controller
+                    ) {
+                        window.location.reload();
+                    }
+                });
             });
 
             console.log("Frets: Service Worker registered!");
