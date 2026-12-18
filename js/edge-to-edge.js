@@ -17,6 +17,10 @@
     }
 
     function syncThemeColor() {
+        if (typeof window.syncSiteThemeColorMeta === "function") {
+            window.syncSiteThemeColorMeta();
+            return;
+        }
         const meta = document.querySelector('meta[name="theme-color"]');
         if (!meta) return;
         const cs = getComputedStyle(document.documentElement);

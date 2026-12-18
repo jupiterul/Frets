@@ -1440,14 +1440,43 @@ function injectVinylPressingStyles() {
     styleEl.textContent = baseSharedRule + "\n" + rules;
 }
 
-function resolveThemeColorHex(colorValue, fallback = "#05051a") {
-    if (!colorValue || typeof colorValue !== "string") return fallback;
-    const trimmed = colorValue.trim();
-    if (trimmed.startsWith("rgba(") || trimmed.startsWith("hsla(")) {
-        return fallback;
-    }
-    return trimmed;
+function colorToHex(raw, fallback = "#05051a") {
+    if (!raw || typeof raw !== "string") return fallback;
+    const probe = document.createElement("span");
+    probe.style.color = "";
+    probe.style.color = raw.trim();
+    if (!probe.style.color) return fallback;
+    probe.style.position = "fixed";
+    probe.style.opacity = "0";
+    probe.style.pointerEvents = "none";
+    (document.body || document.documentElement).appendChild(probe);
+    const computed = getComputedStyle(probe).color;
+    probe.remove();
+
+    const match = computed.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,/\s]+([\d.]+))?\s*\)$/i);
+    if (!match) return fallback;
+    const alpha = match[4] === undefined ? 1 : parseFloat(match[4]);
+    if (Number.isNaN(alpha) || alpha < 0.95) return fallback;
+
+    const toHex = n => Math.max(0, Math.min(255, Math.round(parseFloat(n)))).toString(16).padStart(2, "0");
+    return `#${toHex(match[1])}${toHex(match[2])}${toHex(match[3])}`;
 }
+
+function syncSiteThemeColorMeta() {
+    const metas = document.querySelectorAll('meta[name="theme-color"]');
+    if (!metas.length) return;
+    const rootStyle = getComputedStyle(document.documentElement);
+    const headerVar = rootStyle.getPropertyValue("--bg-header").trim();
+    const bodyVar = rootStyle.getPropertyValue("--bg-body").trim();
+
+    const resolved =
+        colorToHex(headerVar, "") ||
+        colorToHex(bodyVar, "#05051a");
+
+    metas.forEach(meta => meta.setAttribute("content", resolved));
+}
+
+window.syncSiteThemeColorMeta = syncSiteThemeColorMeta;
 
 function applySiteTheme(themeId) {
     const chosen = SITE_THEMES.find(t => t.id === themeId) || SITE_THEMES[0];
@@ -1461,11 +1490,7 @@ function applySiteTheme(themeId) {
     root.style.setProperty("--mode-title-color", isLight ? "#111111" : (chosen.vars["--text-primary"] || "#E9E8FF"));
     root.style.setProperty("--highscore-color", isLight ? "#111111" : (chosen.vars["--text-primary"] || "#E9E8FF"));
 
-    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeColorMeta) {
-        const bodyColor = resolveThemeColorHex(chosen.vars["--bg-body"], "#05051a");
-        themeColorMeta.setAttribute("content", bodyColor);
-    }
+    requestAnimationFrame(syncSiteThemeColorMeta);
 
     try {
         localStorage.setItem(THEME_STORAGE_KEY, chosen.id);
