@@ -1440,7 +1440,7 @@ function injectVinylPressingStyles() {
     styleEl.textContent = baseSharedRule + "\n" + rules;
 }
 
-function resolveThemeColorHex(colorValue, fallback = "#080821") {
+function resolveThemeColorHex(colorValue, fallback = "#05051a") {
     if (!colorValue || typeof colorValue !== "string") return fallback;
     const trimmed = colorValue.trim();
     if (trimmed.startsWith("rgba(") || trimmed.startsWith("hsla(")) {
@@ -1463,9 +1463,8 @@ function applySiteTheme(themeId) {
 
     const themeColorMeta = document.querySelector('meta[name="theme-color"]');
     if (themeColorMeta) {
-        const raw = chosen.vars["--bg-header"] || chosen.vars["--bg-body"] || "#080821";
-        const bodyFallback = resolveThemeColorHex(chosen.vars["--bg-body"], "#080821");
-        themeColorMeta.setAttribute("content", resolveThemeColorHex(raw, bodyFallback));
+        const bodyColor = resolveThemeColorHex(chosen.vars["--bg-body"], "#05051a");
+        themeColorMeta.setAttribute("content", bodyColor);
     }
 
     try {
