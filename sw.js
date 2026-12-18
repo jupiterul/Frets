@@ -1,4 +1,4 @@
-const CACHE_NAME = "frets-pwa-v8";
+const CACHE_NAME = "frets-pwa-v9";
 
 const ASSETS_TO_CACHE = [
   "./",
@@ -12,7 +12,6 @@ const ASSETS_TO_CACHE = [
   "./css/fretboard.css",
   "./css/modals.css",
   "./css/responsive.css",
-  "./css/edge-to-edge.css",
   "./js/data.js",
   "./js/audio.js",
   "./js/themes.js",
@@ -20,8 +19,7 @@ const ASSETS_TO_CACHE = [
   "./js/modes.js",
   "./js/menu.js",
   "./js/ui.js",
-  "./js/main.js",
-  "./js/edge-to-edge.js"
+  "./js/main.js"
 ];
 
 self.addEventListener("install", event => {

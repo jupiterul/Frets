@@ -4,10 +4,9 @@
   "description": "Know your fretboard — interactive guitar fretboard & interval trainer.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "browser",
   "orientation": "any",
   "background_color": "#05051a",
-  "theme_color": "transparent",
   "icons": [
     {
       "src": "./assets/icon/f1.png",
