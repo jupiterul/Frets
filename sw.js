@@ -1,4 +1,4 @@
-const CACHE_NAME = "frets-pwa-v7";
+const CACHE_NAME = "frets-pwa-v8";
 
 const ASSETS_TO_CACHE = [
   "./",

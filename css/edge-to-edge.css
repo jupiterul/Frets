@@ -16,15 +16,13 @@ body {
     right: 0;
     bottom: 0;
     height: env(safe-area-inset-bottom, 0px);
-    background-color: var(--bg-header);
+    background-color: transparent;
     pointer-events: none;
     z-index: 9999;
-    transition: background-color 0.25s ease;
 }
 
 #sitefooter {
     padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-    background-color: var(--bg-header);
-    border-top: 2px solid var(--border-header);
-    transition: background-color 0.25s ease, border-color 0.25s ease;
+    background-color: transparent;
+    border-top: 1px solid var(--line-subtle);
 }
