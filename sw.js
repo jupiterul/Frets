@@ -1,4 +1,4 @@
-const CACHE_NAME = "frets-pwa-v3";
+const CACHE_NAME = "frets-pwa-v4";
 
 const ASSETS_TO_CACHE = [
   "./",
@@ -44,6 +44,27 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
+
+  const url = new URL(event.request.url);
+  const isHtmlOrManifest =
+    event.request.mode === "navigate" ||
+    url.pathname.endsWith(".html") ||
+    url.pathname.endsWith(".webmanifest");
+
+  if (isHtmlOrManifest) {
+    event.respondWith(
+      fetch(event.request)
+        .then(response => {
+          if (response && response.status === 200) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request).then(cached => cached || caches.match("./index.html")))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then(cached => {
