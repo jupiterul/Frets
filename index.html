@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="h6CuF5aI4_vfV0IuiTDwMGlspgwN6DiRurcfc-B-hCk">
+    <title>frets. — Guitar Fretboard Note Trainer & Music Theory Game</title>
+    <meta name="description" content="Practice guitar fretboard notes and basic guitar theory fast. Interactive 24-fret guitar trainer.">
+    <meta name="keywords" content="frets, guitar fretboard, guitar theory, learn fretboard notes, guitar practice game, note trainer">
+    <meta name="application-name" content="frets.">
+    <meta name="theme-color" content="#080821">
+    <meta name="color-scheme" content="dark light">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="frets.">
+    <link rel="canonical" href="https://frets.website/">
+    <link rel="manifest" href="./manifest.webmanifest">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="frets. — Guitar Fretboard Note Trainer">
+    <meta property="og:description" content="Learn and memorize guitar fretboard notes and basic theory with interactive practice.">
+    <meta property="og:url" content="https://frets.website/">
+    <meta property="og:image" content="https://frets.website/assets/icon/f1.png">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/menu-cards.css">
+    <link rel="stylesheet" href="css/fretboard.css">
+    <link rel="stylesheet" href="css/modals.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon/f1.png">
+    <link rel="apple-touch-icon" href="./assets/icon/f1.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "frets.",
+      "url": "https://frets.website/",
+      "description": "Interactive guitar fretboard note trainer and basic guitar theory practice app.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any"
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-bar">
+            <h1 class="logo">
+                <button type="button" id="logohomebutton" class="logobutton">frets.</button>
+            </h1>
+            <div class="header-theme-wrap">
+                <button
+                    type="button"
+                    id="headerActionBtn"
+                    class="header-btn"
+                    aria-label="Main menu"
+                    aria-expanded="false"
+                    aria-controls="headerDropMenu"
+                >≡</button>
+            </div>
+        </div>
+
+        <div id="headerDropMenu" class="header-drop-menu" aria-hidden="true">
+            <div class="header-drop-inner">
+                <div class="header-drop-top"></div>
+
+                <div class="header-main-actions">
+                    <div class="header-item-block">
+                        <button
+                            type="button"
+                            id="menuThemesBtn"
+                            class="header-main-btn"
+                            aria-expanded="false"
+                            aria-controls="themeMenu"
+                        >
+                            <span>Themes</span>
+                        </button>
+                        <div id="themeMenu" class="theme-menu" role="menu" aria-label="Theme selector" hidden>
+                            <div id="themeMenuList" class="theme-menu-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="header-item-block">
+                        <button
+                            type="button"
+                            id="menuGamemodesBtn"
+                            class="header-main-btn"
+                            aria-expanded="false"
+                            aria-controls="headerGamemodesSubmenu"
+                        >
+                            <span>Gamemodes</span>
+                        </button>
+                        <div id="headerGamemodesSubmenu" class="header-submenu" hidden>
+                            <button type="button" class="header-sub-btn" data-card-trigger="practicemodebutton">Practice</button>
+                            <button type="button" class="header-sub-btn" data-card-trigger="timedmodebutton">Timed Mode</button>
+                            <button type="button" class="header-sub-btn" data-card-trigger="3modebutton">What note is that?</button>
+                            <button type="button" class="header-sub-btn" data-card-trigger="4modebutton">All positions</button>
+                            <button type="button" class="header-sub-btn" data-card-trigger="5modebutton">Ear trainer</button>
+                            <button type="button" class="header-sub-btn" data-card-trigger="6modebutton">What interval is that?</button>
+                            <button type="button" class="header-sub-btn" data-card-trigger="7modebutton">Find the interval</button>
+                            <button type="button" class="header-sub-btn" data-card-trigger="8modebutton">Ear interval</button>
+                        </div>
+                    </div>
+
+                    <div class="header-item-block">
+                        <button type="button" id="menuContactBtn" class="header-main-btn">
+                            <span>Contact me</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="headerDropBackdrop" class="header-drop-backdrop" hidden></div>
+
+    <div id="mainmenu">
+        <h3>Know your fretboard.</h3>
+        <div id="menucards">
+            <button id="practicemodebutton" type="button" class="cardbutton">
+                <span class="card-title">Practice</span>
+                <span class="card-desc">Feel free to practice finding random generated notes without any pressure.</span>
+            </button>
+            <button id="timedmodebutton" type="button" class="cardbutton">
+                <span class="card-title">Timed Mode</span>
+                <span class="card-desc">Try to find as many random generated notes as possible in a given time.</span>
+            </button>
+            <button id="3modebutton" type="button" class="cardbutton">
+                <span class="card-title">What note is that?</span>
+                <span class="card-desc">Tell the note shown on the fretboard.</span>
+            </button>
+            <button id="4modebutton" type="button" class="cardbutton">
+                <span class="card-title">All positions</span>
+                <span class="card-desc">Find every single place of the fretboard where the note is located.</span>
+            </button>
+            <button id="5modebutton" type="button" class="cardbutton">
+                <span class="card-title">Ear trainer</span>
+                <span class="card-desc">Find the note that you hear.</span>
+            </button>
+            <button id="6modebutton" type="button" class="cardbutton">
+                <span class="card-title">What interval is that?</span>
+                <span class="card-desc">Identify the musical interval between two notes.</span>
+            </button>
+            <button id="7modebutton" type="button" class="cardbutton">
+                <span class="card-title">Find the interval</span>
+                <span class="card-desc">Find the note on the fretboard that forms the given interval.</span>
+            </button>
+            <button id="8modebutton" type="button" class="cardbutton">
+                <span class="card-title">Ear interval</span>
+                <span class="card-desc">Hear the interval from the root and pick what it is.</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="fretboardrangearea">
+        <div id="accidentalmodearea" class="accidental-bar">
+            <span class="accidental-label">Notation:</span>
+            <div class="accidental-toggle" role="group" aria-label="Accidental notation">
+                <button type="button" id="sharpModeBtn" class="accidental-btn is-active" data-accidental="sharp" aria-pressed="true">#</button>
+                <button type="button" id="flatModeBtn" class="accidental-btn" data-accidental="flat" aria-pressed="false">b</button>
+            </div>
+        </div>
+        <div class="range-controls">
+            <span id="fretboardrangelabel">Frets number:</span>
+            <button type="button" id="fretboardrangeselect" class="range-toggle-btn" data-range="24" aria-pressed="false">24</button>
+        </div>
+    </div>
+
+    <div id="particles"></div>
+
+    <div id="practicemode">
+        <h2 id="practicemodetitle" style="display: none;">Practice mode</h2>
+        <div id="scores">
+            <div id="highscore"></div>
+            <div id="score"></div>
+        </div>
+    </div>
+
+    <div id="timedmode">
+        <h2 id="timedmodetitle" style="display: none;">Timed Mode</h2>
+        <div id="timer">60</div>
+        <div id="timedscores">
+            <div id="timedhighscore"></div>
+            <div id="timedscore"></div>
+        </div>
+    </div>
+
+    <div id="gamemodearea">
+        <div id="fretboardscroll">
+            <div id="fretboard" class="grid"></div>
+            <div id="fretlabels"></div>
+        </div>
+        <div class="game-action-buttons">
+            <button type="button" id="startbutton">START</button>
+            <button type="button" id="resetbutton">RESET</button>
+        </div>
+        <div id="notesinfoarea">
+            <div id="selectednote"></div>
+            <div id="randomnotedisplay"></div>
+            <div id="answer"></div>
+        </div>
+        <div id="whatnotechoices" style="display: none;"></div>
+
+        <button type="button" id="soundonoffbutton" class="soundtoggle">sound: on</button>
+    </div>
+
+    <div id="quotearea">
+        <p id="quote">Loading quote...</p>
+        <span id="quoteauthor"></span>
+    </div>
+
+    <div id="themepopupbg" class="modal-backdrop" aria-hidden="true">
+        <div id="themepopup" class="modal-card" role="dialog" aria-modal="true" aria-labelledby="themepopuptitle">
+            <h2 id="themepopuptitle">Themes</h2>
+            <button type="button" id="themepopupclosebutton" class="modal-close-btn" aria-label="Close themes">×</button>
+            <div id="themePopupList" class="theme-popup-list"></div>
+        </div>
+    </div>
+
+    <div id="contactpopupbg">
+        <div id="contactpopup">
+            <button type="button" id="contactpopupclosebutton" aria-label="Close">×</button>
+
+            <h2>Get in touch</h2>
+            <p id="contactdescription">
+                Have a question, suggestion or maybe some feedback?
+                Reach me out!
+            </p>
+
+            <div class="contacts">
+                <span>Discord</span>
+                <a href="https://discord.com/users/855080429110427680">jupiterul</a>
+            </div>
+
+            <div class="contacts">
+                <span>Email</span>
+                <a href="mailto:fretswebsite@gmail.com">fretswebsite@gmail.com</a>
+            </div>
+
+            <div class="contacts">
+                <span>Support frets.</span>
+                <a href="https://revolut.me/catalinmurdeala">Revolut</a>
+            </div>
+
+            <p id="contactfooter">frets. - Guitar Fretboard Trainer</p>
+        </div>
+    </div>
+
+    <footer id="sitefooter">
+        <div id="contact">
+            <button type="button" id="contactbutton">contact me</button>
+        </div>
+        <p>© 2026 frets. All rights reserved.</p>
+        <span>Made for guitarists, by a guitarist.</span>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/fretboard.js"></script>
+    <script src="js/modes.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js").catch(err => {
+                    console.error("Service Worker registration failed:", err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

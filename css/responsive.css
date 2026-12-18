@@ -1,0 +1,405 @@
+@media screen and (max-width: 1520px) and (min-width: 919px) {
+  .cardbutton {
+    width: 245px;
+    min-height: 158px;
+    padding: 18px 16px 15px;
+  }
+
+  .card-title {
+    font-size: 20px;
+  }
+
+  .card-desc {
+    font-size: 12.5px;
+  }
+
+  .cardbutton.left-1 {
+    transform: translateX(calc(-260px + var(--drag-x, 0px))) translateZ(-45px) rotateY(14deg) scale(0.85);
+  }
+
+  .cardbutton.right-1 {
+    transform: translateX(calc(260px + var(--drag-x, 0px))) translateZ(-45px) rotateY(-14deg) scale(0.85);
+  }
+
+  .cardbutton.left-2 {
+    transform: translateX(calc(-510px + var(--drag-x, 0px))) translateZ(-140px) rotateY(22deg) scale(0.69);
+  }
+
+  .cardbutton.right-2 {
+    transform: translateX(calc(510px + var(--drag-x, 0px))) translateZ(-140px) rotateY(-22deg) scale(0.69);
+  }
+}
+
+@media screen and (max-height: 680px) {
+  #mainmenu {
+    margin: 8px auto;
+  }
+
+  #mainmenu h3 {
+    font-size: 24px;
+    margin: 6px 0 8px;
+  }
+
+  #menucards {
+    height: 230px;
+  }
+
+  .cardbutton {
+    min-height: 150px;
+    padding: 16px 16px;
+  }
+
+  #quotearea {
+    margin: 12px auto 24px;
+    padding: 12px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #particles .star {
+    animation: none;
+    display: none;
+  }
+}
+
+@media screen and (max-width: 918px) {
+  html {
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-header {
+    padding: 0 8px;
+  }
+
+  .logo {
+    margin: 6px;
+  }
+
+  .logobutton {
+    font-size: 32px;
+  }
+
+  #headerActionBtn {
+    font-size: 28px;
+    padding: 6px 12px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  h2,
+  #practicemodetitle,
+  #timedmodetitle {
+    font-size: 20px;
+    margin: 8px auto 12px;
+  }
+
+  #fretboardrangearea {
+    gap: 8px;
+    margin: 8px auto 12px;
+    font-size: 12px;
+  }
+
+  .accidental-toggle {
+    padding: 1px;
+  }
+
+  .accidental-btn {
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+
+  #fretboardrangeselect {
+    padding: 2px 6px;
+    font-size: 10px;
+    border-width: 2px;
+    border-radius: 4px;
+  }
+
+  #gamemodearea,
+  #practicemode,
+  #timedmode {
+    margin: 0;
+    padding: 0;
+  }
+
+  #scores,
+  #timedscores {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    transform: none;
+    width: 98%;
+    min-height: 0;
+    height: auto;
+    margin: 0 auto 2px;
+    padding: 0;
+    font-size: 12px;
+    line-height: 1.15;
+    gap: 8px;
+  }
+
+  #highscore,
+  #timedhighscore,
+  #score,
+  #timedscore {
+    position: static;
+    align-self: auto;
+    max-width: 49%;
+    margin: 0;
+    padding: 0;
+    line-height: 1.15;
+  }
+
+  #score,
+  #timedscore {
+    text-align: right;
+  }
+
+  #fretboardscroll {
+    width: 100%;
+    overflow-x: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  #fretboardscroll::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  #fretboardscroll::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 5px;
+  }
+
+  #fretboard {
+    zoom: 0.72;
+    width: 1300px;
+  }
+
+  #fretlabels {
+    zoom: 0.72;
+    width: 1300px;
+    margin: 6px 0;
+  }
+
+  #randomnotedisplay {
+    position: static;
+    transform: none;
+    width: auto;
+    max-width: 100%;
+    margin: 6px auto 2px;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.25;
+  }
+
+  #intervalrounddirection {
+    position: static;
+    transform: none;
+    width: auto;
+    max-width: 100%;
+    margin: 2px auto 10px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  #timer {
+    font-size: 22px;
+    margin: 6px 0 12px;
+  }
+
+  #startbutton {
+    margin: 12px auto 4px;
+    padding: 8px 22px;
+    font-size: 13px;
+  }
+
+  #whatnotechoices {
+    flex-wrap: wrap;
+    max-width: 100%;
+    margin: 14px auto 8px;
+    gap: 6px;
+  }
+
+  .whatnote-btn {
+    flex: 0 0 auto;
+    padding: 6px 10px;
+    font-size: 12px;
+    border-width: 2px;
+  }
+
+  #notesinfoarea {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  #selectednote,
+  #answer {
+    position: static;
+    transform: none;
+    width: auto;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  #selectednote {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  #mainmenu {
+    max-width: 100%;
+    margin: 10px 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  #menucards {
+    width: 100%;
+    height: 215px;
+    overflow: visible;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  #menucards.dragging {
+    cursor: grabbing;
+  }
+
+  #menucards.dragging .cardbutton {
+    transition: none;
+  }
+
+  #menucards .cardbutton {
+    width: 200px;
+    min-height: auto;
+    max-height: none;
+    padding: 16px 14px;
+    border-width: 4px;
+    overflow: hidden;
+  }
+
+  #menucards .cardbutton.left {
+    transform: translateX(calc(-58% + var(--drag-x, 0px))) scale(0.8);
+    opacity: 0.18;
+  }
+
+  #menucards .cardbutton.right {
+    transform: translateX(calc(58% + var(--drag-x, 0px))) scale(0.8);
+    opacity: 0.18;
+  }
+
+  #menucards .card-title,
+  #menucards .card-desc {
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  #menucards .card-title {
+    font-size: 17px;
+    padding-bottom: 4px;
+  }
+
+  #menucards .card-desc {
+    font-size: 12px;
+  }
+
+  #mainmenu h3 {
+    font-size: 21px;
+    margin: 10px 0 6px;
+  }
+
+  #quotearea {
+    margin: 18px 12px 16px;
+    padding: 14px 12px;
+  }
+
+  #quote {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  #quoteauthor {
+    font-size: 12px;
+    margin-top: 10px;
+  }
+
+  .soundtoggle {
+    margin: 52px auto 24px;
+    padding: 5px 14px;
+    font-size: 13px;
+    border-width: 3px;
+  }
+
+  #contactpopup {
+    font-size: 14px;
+  }
+
+  .theme-popup-list,
+  #themePopupList {
+    grid-template-columns: 1fr;
+  }
+
+  #sitefooter {
+    position: static;
+    margin-top: auto;
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "copyright contact"
+      "slogan slogan";
+    align-items: center;
+    gap: 5px;
+    padding: 8px 12px;
+  }
+
+  #sitefooter p {
+    grid-area: copyright;
+    margin: 0;
+    text-align: left;
+    font-size: 9px;
+  }
+
+  #contact {
+    position: static;
+    grid-area: contact;
+    margin: 0;
+  }
+
+  #contactbutton {
+    font-size: 11px;
+    padding: 5px 8px;
+    white-space: nowrap;
+  }
+
+  #sitefooter span {
+    grid-area: slogan;
+    text-align: center;
+    font-size: 9px;
+  }
+
+  .accidental-bar {
+    gap: 6px;
+    margin-right: auto;
+    font-size: 11px;
+  }
+}
+
+.interval-dir-btn {
+  flex: 0 0 auto;
+  width: auto;
+  padding-left: 4px;
+  padding-right: 4px;
+}

@@ -1,0 +1,237 @@
+@font-face {
+  font-family: "montserrat";
+  src: url("../assets/fonts/Montserrat-VariableFont_wght.ttf") format("truetype");
+  font-weight: 800;
+}
+
+:root {
+  --fret-columns: 5%
+    7.1096% 6.7107% 6.3334% 5.9786%
+    5.6423% 5.3255% 5.0271% 4.7452%
+    4.4786% 4.2274% 3.9895% 3.7660%
+    3.5548% 3.3548% 3.1672% 2.9888%
+    2.8217% 2.6628% 2.5131% 2.3726%
+    2.2393% 2.1132% 1.9953% 1.8825%;
+  --open-string-fret-width: 5%;
+
+  --bg-body: #05051a;
+  --bg-header: #080821;
+  --bg-surface: #0e0d2c;
+  --bg-fretboard: #050537;
+  --bg-open-fret: #0a087c;
+  --bg-nut: #2a1a94;
+  --bg-start-btn: #0c004e;
+  --bg-hover-surface: #161447;
+  --bg-popup: #201a5e;
+  --bg-popup-backdrop: #5a56ac48;
+  --bg-contact-row: #564cbd7c;
+
+  --border-header: #322b80;
+  --accent: rgb(77, 60, 187);
+  --accent-hover: #665ff3;
+  --border-popup: #fdfdfd;
+  --border-close-btn: rgb(247, 247, 247);
+  --line-subtle: rgba(125, 105, 255, 0.25);
+  --scrollbar-thumb: rgb(42, 26, 148);
+
+  --logo-color: rgb(68, 66, 233);
+  --text-brand: #6361F2;
+  --text-primary: #E9E8FF;
+  --text-white: #ffffff;
+  --text-muted: #bbbad3;
+  --text-subtle: #77759e;
+  --text-subtle-hover: #a7a3ff;
+  --quote-author: #9186ff;
+  --fretlabel-color: rgba(233, 232, 255, 0.55);
+
+  --string-color: slateblue;
+  --fret-wire-color: slateblue;
+  --dotcolor: #efeff1;
+  --hover-ring: rgba(180, 175, 255, 0.85);
+  --selected-fill: rgb(200, 208, 252);
+  --wrong-fill: rgb(11, 1, 99);
+  --particle-color: #ffffff;
+
+  --shadow-header: 0 4px 15px rgba(72, 70, 197, 0.18);
+  --shadow-logo: 0 0 15px rgba(72, 70, 197, 0.75);
+  --shadow-h2: 0 0 15px rgba(244, 243, 255, 0.75);
+  --shadow-h3: 0 4px 15px rgba(255, 255, 255, 0.815);
+  --shadow-surface: 0 1px 12px #eae6ff42;
+  --shadow-fretboard: 0 0 15px rgba(72, 70, 197, 0.45);
+  --quote-glow-1: rgba(139, 124, 255, 0.5);
+  --quote-glow-2: rgba(139, 124, 255, 0.25);
+
+--selected-fill: rgb(200, 208, 252);
+  --selected-text: #0e1038;
+  --wrong-fill: rgb(11, 1, 99);
+  --wrong-text: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: "montserrat", sans-serif;
+  color: var(--text-brand);
+  background-color: var(--bg-body);
+  user-select: none;
+  -webkit-user-select: none;
+  display: flex;
+  flex-direction: column;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h2 {
+  position: static;
+  text-align: center;
+  color: var(--text-white);
+  font-weight: 400;
+  font-size: 30px;
+  text-shadow: var(--shadow-h2);
+}
+
+h3 {
+  text-align: center;
+  display: block;
+  font-size: 30px;
+  color: var(--text-white);
+  text-shadow: var(--shadow-h3);
+  transition: transform 0.4s ease-in-out, color 0.25s ease, text-shadow 0.25s ease;
+  transform-origin: center;
+}
+
+h3:hover {
+  transform: scale(1.01);
+}
+
+/* Particles & Quotes */
+#particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+#particles .star {
+  position: absolute;
+  bottom: -10px;
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--particle-color);
+  opacity: 0;
+  animation: starFloat var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes starFloat {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--opacity);
+  }
+  85% {
+    opacity: var(--opacity);
+  }
+  100% {
+    transform: translate(var(--drift), -110vh);
+    opacity: 0;
+  }
+}
+
+#quotearea {
+  position: relative;
+  max-width: 650px;
+  margin: 28px auto 64px;
+  padding: 20px 32px;
+  text-align: center;
+  border-top: 1px solid var(--line-subtle);
+  border-bottom: 1px solid var(--line-subtle);
+  transition: border-color 0.25s ease;
+}
+
+#quote {
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.6;
+  margin: 0;
+  opacity: 1;
+  text-shadow:
+    0 0 8px var(--quote-glow-1),
+    0 0 20px var(--quote-glow-2);
+  transition: opacity 0.4s ease, color 0.25s ease, text-shadow 0.25s ease;
+}
+
+#quoteauthor {
+  display: block;
+  margin-top: 12px;
+  color: var(--quote-author);
+  font-size: 15px;
+  font-weight: 700;
+  transition: color 0.25s ease;
+}
+
+/* Footer & Contact Trigger */
+#contact {
+  position: absolute;
+  right: 20px;
+  bottom: 0;
+}
+
+#contactbutton {
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 400;
+  background: transparent;
+  color: var(--text-subtle);
+  border: none;
+  box-shadow: none;
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: color 0.25s ease, background-color 0.2s ease;
+}
+
+#contactbutton:hover {
+  color: var(--text-subtle-hover);
+  background-color: var(--bg-hover-surface);
+}
+
+#sitefooter {
+  position: relative;
+  margin-top: auto;
+  flex-shrink: 0;
+  width: 100%;
+  padding: 10px 20px;
+  text-align: center;
+  color: var(--text-subtle);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  transition: color 0.25s ease;
+}
+
+#sitefooter p,
+#sitefooter span {
+  margin: 2px 0;
+  display: block;
+}

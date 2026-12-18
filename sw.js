@@ -1,0 +1,65 @@
+const CACHE_NAME = "frets-pwa-v2";
+
+const ASSETS_TO_CACHE = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./assets/icon/f1.png",
+  "./assets/icon/f1-maskable.png",
+  "./assets/fonts/Montserrat-VariableFont_wght.ttf",
+  "./css/base.css",
+  "./css/header.css",
+  "./css/menu-cards.css",
+  "./css/fretboard.css",
+  "./css/modals.css",
+  "./css/responsive.css",
+  "./js/data.js",
+  "./js/audio.js",
+  "./js/themes.js",
+  "./js/fretboard.js",
+  "./js/modes.js",
+  "./js/menu.js",
+  "./js/ui.js",
+  "./js/main.js"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS_TO_CACHE))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(
+        keys
+          .filter(key => key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      )
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", event => {
+  if (event.request.method !== "GET") return;
+
+  event.respondWith(
+    caches.match(event.request).then(cached => {
+      if (cached) return cached;
+
+      return fetch(event.request)
+        .then(response => {
+          if (!response || response.status !== 200 || response.type !== "basic") {
+            return response;
+          }
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+          return response;
+        })
+        .catch(() => caches.match("./index.html"));
+    })
+  );
+});

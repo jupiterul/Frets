@@ -1,0 +1,139 @@
+#mainmenu {
+  width: 100%;
+  max-width: 1620px;
+  margin: 12px auto;
+  position: relative;
+  isolation: isolate;
+}
+
+#menucards {
+  position: relative;
+  height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 980px;
+  transform-style: preserve-3d;
+  overflow: hidden;
+}
+
+.cardbutton {
+  position: absolute;
+  width: 300px;
+  min-height: 188px;
+  padding: 22px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-surface);
+  font-family: inherit;
+  border-radius: 15px;
+  border: 5px solid var(--accent);
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.28s ease-out, opacity 0.28s ease-out, filter 0.28s ease-out, border-color 0.2s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cardbutton.center {
+  transform: translateX(var(--drag-x, 0px)) translateZ(60px) scale(1.04);
+  opacity: 1;
+  filter: brightness(1);
+  border-color: var(--accent-hover);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), var(--shadow-surface);
+  z-index: 4;
+}
+
+.cardbutton.left-1 {
+  transform: translateX(calc(-320px + var(--drag-x, 0px))) translateZ(-48px) rotateY(15deg) scale(0.86);
+  opacity: 0.88;
+  filter: brightness(0.86);
+  z-index: 3;
+}
+
+.cardbutton.right-1 {
+  transform: translateX(calc(320px + var(--drag-x, 0px))) translateZ(-48px) rotateY(-15deg) scale(0.86);
+  opacity: 0.88;
+  filter: brightness(0.86);
+  z-index: 3;
+}
+
+.cardbutton.left-2 {
+  transform: translateX(calc(-630px + var(--drag-x, 0px))) translateZ(-155px) rotateY(24deg) scale(0.7);
+  opacity: 0.52;
+  filter: brightness(0.66);
+  z-index: 2;
+}
+
+.cardbutton.right-2 {
+  transform: translateX(calc(630px + var(--drag-x, 0px))) translateZ(-155px) rotateY(-24deg) scale(0.7);
+  opacity: 0.52;
+  filter: brightness(0.66);
+  z-index: 2;
+}
+
+.cardbutton.back {
+  transform: translateX(var(--drag-x, 0px)) translateZ(-245px) scale(0.58);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (hover: hover) {
+  .cardbutton.hovered {
+    background-color: var(--bg-hover-surface);
+    border-color: var(--accent-hover);
+    filter: brightness(1.05);
+  }
+
+  .cardbutton.hovered .card-title {
+    border-color: var(--accent-hover);
+  }
+
+  .cardbutton.back.hovered {
+    background-color: var(--bg-surface);
+    border-color: var(--accent);
+  }
+}
+
+.card-title {
+  font-size: 23px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 7px;
+  transition: border-color 0.2s ease;
+}
+
+.card-desc {
+  font-size: 14px;
+  padding-top: 7px;
+  line-height: 1.4;
+  font-weight: 800;
+  color: var(--text-muted);
+  transition: color 0.25s ease;
+}
+
+.soundtoggle {
+  position: relative;
+  display: block;
+  margin: 85px auto 20px;
+  padding: 6px 16px;
+  font-size: 17px;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-surface);
+  font-family: inherit;
+  border-radius: 15px;
+  border: 4px solid var(--accent);
+  transition: transform ease-in-out 0.3s, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .soundtoggle:hover {
+    background-color: var(--bg-hover-surface);
+    border-color: var(--accent-hover);
+  }
+}
