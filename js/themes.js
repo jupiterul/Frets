@@ -1456,7 +1456,7 @@ function colorToHex(raw, fallback = "#05051a") {
     const match = computed.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,/\s]+([\d.]+))?\s*\)$/i);
     if (!match) return fallback;
     const alpha = match[4] === undefined ? 1 : parseFloat(match[4]);
-    if (Number.isNaN(alpha) || alpha < 0.95) return fallback;
+    if (Number.isNaN(alpha) || alpha < 0.1) return fallback;
 
     const toHex = n => Math.max(0, Math.min(255, Math.round(parseFloat(n)))).toString(16).padStart(2, "0");
     return `#${toHex(match[1])}${toHex(match[2])}${toHex(match[3])}`;
@@ -1490,6 +1490,7 @@ function applySiteTheme(themeId) {
     root.style.setProperty("--mode-title-color", isLight ? "#111111" : (chosen.vars["--text-primary"] || "#E9E8FF"));
     root.style.setProperty("--highscore-color", isLight ? "#111111" : (chosen.vars["--text-primary"] || "#E9E8FF"));
 
+    syncSiteThemeColorMeta();
     requestAnimationFrame(syncSiteThemeColorMeta);
 
     try {
