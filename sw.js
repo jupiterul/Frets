@@ -1,11 +1,10 @@
-const CACHE_NAME = "frets-pwa-v2";
+const CACHE_NAME = "frets-pwa-v3";
 
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./assets/icon/f1.png",
-  "./assets/icon/f1-maskable.png",
   "./assets/fonts/Montserrat-VariableFont_wght.ttf",
   "./css/base.css",
   "./css/header.css",

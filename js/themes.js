@@ -4,6 +4,7 @@ const BASE_THEME_VARS = {
     "--bg-body": "#05051a",
     "--bg-header": "#080821",
     "--bg-surface": "#0e0d2c",
+    "--card-bg-muted": "var(--bg-surface)",
     "--bg-fretboard": "#050537",
     "--bg-open-fret": "#0a087c",
     "--bg-nut": "#2a1a94",
@@ -1262,6 +1263,7 @@ const SITE_THEMES = [
             "--bg-body": "#f4f4f6",
             "--bg-header": "#ffffff",
             "--bg-surface": "#fafafa",
+            "--card-bg-muted": "#f9f9fb",
             "--bg-fretboard": "#e4e4e7",
             "--bg-open-fret": "#d4d4d8",
             "--bg-nut": "#18181b",
@@ -1449,6 +1451,12 @@ function applySiteTheme(themeId) {
     const isLight = chosen.id === "white-and-black";
     root.style.setProperty("--mode-title-color", isLight ? "#111111" : (chosen.vars["--text-primary"] || "#E9E8FF"));
     root.style.setProperty("--highscore-color", isLight ? "#111111" : (chosen.vars["--text-primary"] || "#E9E8FF"));
+
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+        const headerVal = chosen.vars["--bg-header"] || chosen.vars["--bg-body"] || "#080821";
+        themeColorMeta.setAttribute("content", headerVal);
+    }
 
     try {
         localStorage.setItem(THEME_STORAGE_KEY, chosen.id);

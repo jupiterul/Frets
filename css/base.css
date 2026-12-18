@@ -31,7 +31,7 @@
   --accent-hover: #665ff3;
   --border-popup: #fdfdfd;
   --border-close-btn: rgb(247, 247, 247);
-  --line-subtle: rgba(125, 105, 255, 0.25);
+  --line-subtle: transparent;
   --scrollbar-thumb: rgb(42, 26, 148);
 
   --logo-color: rgb(68, 66, 233);
@@ -52,14 +52,14 @@
   --wrong-fill: rgb(11, 1, 99);
   --particle-color: #ffffff;
 
-  --shadow-header: 0 4px 15px rgba(72, 70, 197, 0.18);
-  --shadow-logo: 0 0 15px rgba(72, 70, 197, 0.75);
-  --shadow-h2: 0 0 15px rgba(244, 243, 255, 0.75);
-  --shadow-h3: 0 4px 15px rgba(255, 255, 255, 0.815);
-  --shadow-surface: 0 1px 12px #eae6ff42;
-  --shadow-fretboard: 0 0 15px rgba(72, 70, 197, 0.45);
-  --quote-glow-1: rgba(139, 124, 255, 0.5);
-  --quote-glow-2: rgba(139, 124, 255, 0.25);
+  --shadow-header: 0 2px 8px rgba(72, 70, 197, 0.08);
+  --shadow-logo: 0 0 6px rgba(72, 70, 197, 0.22);
+  --shadow-h2: 0 0 4px rgba(244, 243, 255, 0.16);
+  --shadow-h3: 0 1px 5px rgba(255, 255, 255, 0.14);
+  --shadow-surface: 0 1px 3px rgba(234, 230, 255, 0.06);
+  --shadow-fretboard: 0 0 8px rgba(72, 70, 197, 0.18);
+  --quote-glow-1: transparent;
+  --quote-glow-2: transparent;
 
   --selected-fill: rgb(200, 208, 252);
   --selected-text: #0e1038;
@@ -79,6 +79,7 @@ body {
   padding: 0;
   width: 100%;
   overflow-x: clip;
+  background-color: var(--bg-body);
 }
 
 body {
@@ -86,7 +87,6 @@ body {
   min-height: 100dvh;
   font-family: "montserrat", sans-serif;
   color: var(--text-brand);
-  background-color: var(--bg-body);
   user-select: none;
   -webkit-user-select: none;
   display: flex;
@@ -163,7 +163,9 @@ h3:hover {
   margin: 28px auto 64px;
   padding: 20px 32px;
   text-align: center;
-  transition: border-color 0.25s ease;
+  border: none;
+  box-shadow: none;
+  transition: color 0.25s ease;
 }
 
 #quote {
@@ -174,9 +176,7 @@ h3:hover {
   line-height: 1.6;
   margin: 0;
   opacity: 1;
-  text-shadow:
-    0 0 8px var(--quote-glow-1),
-    0 0 20px var(--quote-glow-2);
+  text-shadow: none;
   transition: opacity 0.4s ease, color 0.25s ease, text-shadow 0.25s ease;
 }
 
