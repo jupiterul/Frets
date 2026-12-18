@@ -1,0 +1,26 @@
+body {
+    min-height: 100dvh;
+    margin: 0;
+    background-color: var(--bg-body);
+}
+
+.site-header {
+    padding-top: env(safe-area-inset-top, 0px);
+    background-color: var(--bg-header);
+}
+
+.sys-bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: env(safe-area-inset-bottom, 0px);
+    background-color: var(--bg-body);
+    pointer-events: none;
+    z-index: 9999;
+}
+
+#sitefooter {
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    background-color: var(--bg-body);
+}
